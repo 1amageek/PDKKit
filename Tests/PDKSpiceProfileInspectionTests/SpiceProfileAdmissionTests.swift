@@ -6,6 +6,31 @@ import Testing
 
 @Suite(.timeLimit(.minutes(1)))
 struct SpiceProfileAdmissionTests {
+    @Test func diodeModelInventoryRetainsExactSourceValuesAndOrigins() async throws {
+        let fixture = try await SpiceProfileFixture.make(files: ["root": """
+        * declarations do not grant numerical execution
+        .model rect D (is=2p n=1.3 rs=4 cjo=0.5p tnom=30)
+        .model unused D (is={unbound_coefficient})
+        D1 p n rect area=2 m=3 temp=25
+        """], logicalNames: ["rect", "unused"])
+        defer { fixture.remove() }
+        let admitted = try await fixture.admit()
+        let facts = admitted.sourceFacts[0]
+        let rect = try #require(facts.mappings.first { $0.name == "rect" })
+        #expect(rect.input.reference == fixture.references["root"])
+        #expect(rect.input.sourceKey == "root")
+        #expect(rect.origin?.line == 2)
+        #expect(rect.model?.type == "D")
+        #expect(rect.terminals.isEmpty)
+        for (name, value) in [("is", 2e-12), ("n", 1.3), ("rs", 4.0), ("cjo", 0.5e-12), ("tnom", 30.0)] {
+            #expect(rect.model?.parameters.contains { $0.name == name && $0.value == .numeric(value) } == true)
+        }
+        let unused = try #require(facts.mappings.first { $0.name == "unused" })
+        #expect(unused.model?.parameters.contains { $0.name == "is" && $0.value == .expression("unbound_coefficient") } == true)
+        #expect(facts.pvt.isEmpty)
+        #expect(facts.temperatures.contains { $0.kind == "modelNominalTemperature" && $0.temperatureCelsius == 30 })
+    }
+
     @Test func binnedAndUnsupportedUnusedCardsRemainRawInventory() async throws {
         let fixture = try await SpiceProfileFixture.make(files: ["root": """
         * inventory is independent of instance selection and execution

@@ -2,12 +2,12 @@
 
 ## Purpose and Scope
 
-Status: implementation contract. Parent: [PDK CLI Core](../DESIGN.md). No children.
+Status: implemented with Native macOS API and executable evidence. Parent: [PDK CLI Core](../DESIGN.md). No children.
 Own candidate authoring, exact planning/admission, retained-claim replay and bounded
 operational output. All profile command sources belong in this component directory.
 The borrowed-span budget parser, native file acquisition/operational intake and
-cooperative output owners are implemented and behaviorally verified. Complete
-profile dispatch/composition remains implementation work.
+cooperative output owners and complete profile dispatch/composition are implemented
+and behaviorally verified within the fixed SPICE/JSON registration scope.
 
 ## Responsibilities and Boundaries
 
@@ -420,3 +420,14 @@ capacity boundary, duplicate/unknown/incomplete inputs, numeric/version refusal,
 nonpositive limits and cancellation. Native Swift 6.4 scope covers 9 distinct
 methods (initial 8-method product plus the targeted final 2-method correction).
 These methods prove no budget-file read, sink delivery or complete profile command.
+
+### Exact adopted-graph CLI evidence
+
+The dedicated profile CLI tests bind the built executable explicitly with
+`LSI_PDK_PROFILE_CLI_EXECUTABLE`. When the verification owner supplies
+`LSI_PDK_PROFILE_CLI_EVIDENCE_ROOT`, the test fixture retains each actual command,
+exit code, exact input files and stdout/stderr bytes before temporary cleanup.
+This test-owned audit output does not participate in profile identity or invocation
+accounting and is not production qualification evidence. Supported SPICE/Liberty
+standard-view commands and SPICE/JSON profile replay are verified independently;
+located lower parser refusals remain lower capability evidence.

@@ -22,7 +22,8 @@ struct ProfileCLIFixture {
     var availabilityBinding: PDKProfileExactBinding
     static let policy = "spice.policy.v1"
 
-    static func make(jsonOnly: Bool = false) async throws -> Self {
+    static func make(jsonOnly: Bool = false,
+                     rootSpiceText: String = "* root\n.include \"child.sp\"\n.model m NMOS (level=1 vto=0.4)\n") async throws -> Self {
         let url = FileManager.default.temporaryDirectory.appending(path: "pdk-profile-cli-" + UUID().uuidString)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         do {
@@ -51,7 +52,7 @@ struct ProfileCLIFixture {
             var routes: [(String, String)] = []
             var references: [String: ArtifactReference] = ["tech": tech.reference]
             if !jsonOnly {
-                let rootSource = try await write(Data("* root\n.include \"child.sp\"\n.model m NMOS (level=1 vto=0.4)\n".utf8), "root.sp", spice)
+                let rootSource = try await write(Data(rootSpiceText.utf8), "root.sp", spice)
                 let child = try await write(Data("* actual dependency\n.model child PMOS (level=1 vto=-0.4)\n".utf8), "child.sp", spice)
                 references["root"] = rootSource.reference; references["child"] = child.reference
                 assets.append(.init(assetID: "model", role: .model, path: "root.sp", kind: try ArtifactKind(rawValue: "spice"),
@@ -203,6 +204,10 @@ struct ProfileCLIFixture {
     }
 
     func execute(_ verb: String, executable: URL) async throws -> ProcessReceipt {
+        try await execute(arguments: arguments(verb), executable: executable)
+    }
+
+    func execute(arguments: [String], executable: URL) async throws -> ProcessReceipt {
         let token = UUID().uuidString
         let stdoutURL = root.rootURL.appending(path: token + ".stdout")
         let stderrURL = root.rootURL.appending(path: token + ".stderr")
@@ -214,7 +219,7 @@ struct ProfileCLIFixture {
             catch { Issue.record("Process output cleanup failed: \(error)") }
         }
         let process = Process()
-        process.executableURL = executable; process.arguments = arguments(verb)
+        process.executableURL = executable; process.arguments = arguments
         process.standardOutput = stdout; process.standardError = stderr
         try process.run()
         defer {
@@ -230,6 +235,15 @@ struct ProfileCLIFixture {
             try await Task.sleep(for: .milliseconds(10))
         }
         process.waitUntilExit()
+        if let evidenceRoot = ProcessInfo.processInfo.environment["LSI_PDK_PROFILE_CLI_EVIDENCE_ROOT"] {
+            let run = URL(fileURLWithPath: evidenceRoot).appending(path: token)
+            try FileManager.default.createDirectory(at: run, withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: root.rootURL, to: run.appending(path: "inputs-and-output"))
+            let receipt: [String: Any] = ["arguments": arguments, "exitCode": process.terminationStatus,
+                "executable": executable.path, "standardOutput": token + ".stdout", "standardError": token + ".stderr"]
+            try JSONSerialization.data(withJSONObject: receipt, options: [.sortedKeys])
+                .write(to: run.appending(path: "receipt.json"))
+        }
         return try .init(exitCode: process.terminationStatus,
             standardOutput: Data(contentsOf: stdoutURL), standardError: Data(contentsOf: stderrURL))
     }

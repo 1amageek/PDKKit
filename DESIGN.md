@@ -304,3 +304,25 @@ edited packages. [Integration evidence](../.verification/runs/pdk-prepared-host-
 records the unchanged Source/test snapshot and current executable CLI proof.
 Resolution uses local Git mirrors of exact commits; it does not prove fresh remote
 fetch, broad unrelated suites, process qualification, Metal, WASM or Embedded.
+
+### Stage III Exact Core/Mask Consumer Adoption
+
+The Core07C and current Mask revisions are adopted together with PDK-owned
+consumer evidence. The public SPICE profile grammar interfaces remain compatible;
+no numerical diode admission is introduced into PDK inventory. The adapter's
+[exact adoption contract](Sources/PDKSpiceProfileInspection/DESIGN.md#core07c-exact-adoption)
+owns source/model values, origins and lower refusal propagation. Actual standalone
+SPICE/Liberty views and fixed SPICE/JSON profile commands retain their existing
+scope. Missing whole-process view accounting/meaning remains explicit; this
+adoption neither claims process qualification nor replaces injected Liberty
+profile support. Xcircuite owns final exact committed consumer adoption.
+
+Native Swift 6.4.0/macOS verification of this adoption executes four independently
+prepared products: 41 SPICE profile methods, 21 profile CLI methods, 99 ordinary
+PDK methods and 15 typed standard-profile methods (176 total). Eleven actual CLI
+commands retain exact inputs, output bytes and exit receipts. The two initial
+fixture expectation failures (.end and pdk.model descriptor) are retained separately;
+no production behavior was changed to satisfy them. Evidence:
+[01P summary](../.verification/runs/s3-stageIII-20261013-2e1f3af7/pdk01P/summary.json).
+This covers the adopted Core/Mask PDK consumer boundary; final Xcircuite adoption
+and cumulative system verification retain their own authority.

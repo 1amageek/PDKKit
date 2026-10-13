@@ -6,6 +6,20 @@ import Testing
 
 @Suite(.timeLimit(.minutes(1)))
 struct SpiceProfileRefusalTests {
+    @Test func lowerScalarTemperatureRefusalRetainsPhysicalLocation() async throws {
+        let fixture = try await SpiceProfileFixture.make(files: ["root": "* root\n.temp 25 30\n.model m D\n"])
+        defer { fixture.remove() }
+        do { _ = try await fixture.admit(); Issue.record("Lower grammar refusal was lost") }
+        catch let error as PDKProfileAdmissionError {
+            guard case .inspection(.syntax(let diagnostic)) = error.underlyingReason else {
+                Issue.record("Located lower syntax cause was lost: \(error)"); return
+            }
+            #expect(diagnostic.sourceKey == "root")
+            #expect(diagnostic.line == 2)
+            #expect(diagnostic.diagnostic.summary.contains("Temperature sweeps"))
+        }
+    }
+
     @Test func temperaturesRemainDistinctAndNoDefaultsAreInvented() async throws {
         let fixture = try await SpiceProfileFixture.make(files: ["root":
             "* root\n.temp 25\n.option tnom=30\n.model m NMOS (level=1 tnom=27)\n"], demands: ["devices", "operatingTemperature"])

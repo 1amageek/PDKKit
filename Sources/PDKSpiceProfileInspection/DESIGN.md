@@ -265,3 +265,25 @@ construction/serialization. Last copied handle release ends the Core receipts.
 Resource refusal and cancellation retain the candidate error contract. One
 focused candidate method owns actual identity equivalence, zero read work,
 shared cumulative accounting/cancellation and last-copy lifetime proof.
+
+## Core07C Exact Adoption
+
+The adopted CoreSpice revision preserves the public parseProfile/contextual source
+and raw ParsedModel interfaces used by this adapter. PDK retains exact source
+references, declaration origins and observed model values; it does not invoke
+numerical diode preparation or convert inventory into execution eligibility.
+Supported SPICE/Liberty standard inspection remains a separate public scope;
+Liberty checked profiles still use the injected Timing-owned inspector.
+
+The lower [ParserSPICE diode/scalar-temperature contract](../../../CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md#designed-diode-source-admission)
+owns named diode assignments and one scalar TEMP value. A located refusal from
+that lower grammar is propagated as lower capability/syntax evidence, not used
+to redefine PDK standard-view coverage or claim that full process semantics are
+implemented. Existing raw unused/binned model inventory remains supported.
+
+Acceptance exercises exact diode model values/origins through the public admitted
+profile, actual profile propose/admit/replay with exact retained sources, actual
+standalone SPICE/Liberty inspect-view values/source identities, and located lower
+scalar-temperature refusal. Native macOS evidence uses normal exact dependencies;
+Core-owned numerical execution and Xcircuite injected-Liberty/Host composition
+remain independently owned consuming proofs.
