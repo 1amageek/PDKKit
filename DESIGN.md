@@ -326,3 +326,13 @@ no production behavior was changed to satisfy them. Evidence:
 [01P summary](../.verification/runs/s3-stageIII-20261013-2e1f3af7/pdk01P/summary.json).
 This covers the adopted Core/Mask PDK consumer boundary; final Xcircuite adoption
 and cumulative system verification retain their own authority.
+
+The Native compatibility refresh pins CircuiteFoundation `c952ac5`, Mask `272a877`
+and CoreSpice `74562c4` with unchanged PDK production and test sources. Clean normal
+checkouts are consumed by fixed Swift 6.4.0 builds without automatic resolution.
+The existing executable adoption tests retain SPICE propose/admit/replay, exact
+SPICE and Liberty source artifacts/numeric facts, and lower scalar-temperature
+refusal. [Compatibility evidence](../.verification/runs/s3-stageIII-20261013-2e1f3af7/s3m-pdk-native/proof.json)
+keeps the new executable receipts separate from the reused `pdk01P` evidence and
+its original fixture failures. This adds no numerical, whole-process or new
+platform qualification.
