@@ -3,7 +3,7 @@ import PackageDescription
 
 let swiftMaskDataDependency: Package.Dependency = .package(
     url: "https://github.com/1amageek/swift-mask-data.git",
-    revision: "962be3af20431f79b1c1ea3b7cc5653c8b56a628"
+    revision: "73bb930da34248ab85d2b12a4f1756d4b7cb8c58"
 )
 
 let circuiteFoundationDependency: Package.Dependency = .package(
