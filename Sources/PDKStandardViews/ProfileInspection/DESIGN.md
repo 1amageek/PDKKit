@@ -89,6 +89,33 @@ The audited entry uses a synchronous, non-escaping `validate` hook on the same
 Decoder. Root membership uses accounted byte scans against static field literals,
 without a Set or materialized allCases; metadata is checked before standard decode.
 
+### Current TechIR Root Compatibility
+
+The explicit accounted root membership matches the exact adopted IRTechLibrary
+CodingKeys, including manufacturingGrid, unitDeclarations,
+hasDatabaseUnitsDeclaration, obstructionSpacingUsesMinimumWidth,
+propertyDefinitions and viaGenerationRules. The standard type remains the sole
+field/enum/default authority; the specialization does not flatten quantities,
+derive geometry, rescale precision declarations or reinterpret process rules.
+The complete typed value and exact sourceReference are retained by
+PDKDecodedDocument for its owned lifetime. Missing optional/defaulted fields keep
+IRTechLibrary's legacy defaults. Unknown future root or nested fields and malformed
+recognized types still refuse before publishing a document.
+
+Profile inspection projects only its existing inventory and data-only closure
+facts. Retained enclosure/hole/current/antenna/generation/property/unit data does
+not add process-rule or electrical capabilities: demands for those meanings fail
+unsupportedSemantics. The complete immutable input reference remains in coverage;
+unused retained data is not reported as an executed law. Parser and leaf evidence
+identities remain v1 because this fixes current standard-family decoding without
+changing inventory/closure semantics or supported demanded fact kinds.
+
+[StandardTechnologyDecodeTests](../../../Tests/PDKStandardProfileInspectionTests/StandardTechnologyDecodeTests.swift)
+verifies populated retained process facts, full typed equality/source binding,
+legacy omissions, malformed recognized types and future nested fields.
+[StandardProfileAdmissionTests](../../../Tests/PDKStandardProfileInspectionTests/StandardProfileAdmissionTests.swift)
+verifies inventory-only publication and explicit process-meaning demand refusal.
+
 | Fact kind | Exact origin | Limits |
 |---|---|---|
 | `layers` | IRTechLibrary.layers: name and optional gdsLayer | layerPurpose remains nil; datatype/type does not imply PDKLayerPurpose |

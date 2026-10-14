@@ -47,9 +47,10 @@ struct StandardProfileAdmissionTests {
         try await refusal(nameFixture, expected: .mappingMismatch)
     }
 
-    @Test(arguments: ["sourcePVT", "operatingTemperature", "selectedSection", "devices", "unknown"])
+    @Test(arguments: ["sourcePVT", "operatingTemperature", "selectedSection", "devices", "unknown",
+                      "viaGenerationRules", "antennaStatements", "currentDensityLimits", "minEnclosedArea", "enclosures", "unitDeclarations"])
     func unavailableFactDemandRefuses(_ demand: String) async throws {
-        let fixture = try await StandardProfileFixture.make(demands: [demand], corner: true)
+        let fixture = try await StandardProfileFixture.make(library: StandardProfileFixture.retainedProcessLibrary, demands: [demand], corner: true)
         defer { fixture.remove() }
         try await refusal(fixture, expected: .inspection(.unsupportedSemantics))
     }
