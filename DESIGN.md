@@ -327,7 +327,7 @@ no production behavior was changed to satisfy them. Evidence:
 This covers the adopted Core/Mask PDK consumer boundary; final Xcircuite adoption
 and cumulative system verification retain their own authority.
 
-The Native compatibility refresh pins CircuiteFoundation `c952ac5`, Mask `272a877`
+The earlier Native compatibility refresh pinned CircuiteFoundation `c952ac5`, Mask `272a877`
 and CoreSpice `74562c4` with unchanged PDK production and test sources. Clean normal
 checkouts are consumed by fixed Swift 6.4.0 builds without automatic resolution.
 The existing executable adoption tests retain SPICE propose/admit/replay, exact
