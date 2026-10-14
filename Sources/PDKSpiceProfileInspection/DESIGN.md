@@ -287,3 +287,22 @@ standalone SPICE/Liberty inspect-view values/source identities, and located lowe
 scalar-temperature refusal. Native macOS evidence uses normal exact dependencies;
 Core-owned numerical execution and Xcircuite injected-Liberty/Host composition
 remain independently owned consuming proofs.
+
+### Exact Transient-Correctness Dependency Adoption
+
+The package adopts the CoreSpice checked variable-step LTE and preferred-method
+contract through its exact manifest revision. This adapter uses only the public
+profile parser, preprocessing, parsed-source, and resource-accounting contracts,
+which remain compatible. It does not construct transient options, select an
+integration method, prepare simulations, or execute numerical analyses; no PDK
+caller migration or parser-identity change follows from this adoption. The lower
+[IO method contract](../../../CoreSpice/Sources/CoreSpiceIO/DESIGN.md#preferred-transient-integration-method)
+owns the renamed public field and its execution meaning.
+
+Verification builds the existing test bundle on the normal exact source-control
+graph and executes the four SPICE adapter suites for admitted facts, candidate
+discovery, lower refusal, and resource ownership. Building other test targets to
+link that bundle does not establish their runtime coverage. Local Git mirrors of
+committed revisions are verification availability, not edited dependencies or
+evidence that those commits are published upstream. Numerical correctness and
+final consuming-engine integration remain with their existing owners.
