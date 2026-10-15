@@ -13,7 +13,7 @@ let circuiteFoundationDependency: Package.Dependency = .package(
 
 let coreSpiceDependency: Package.Dependency = .package(
     url: "https://github.com/1amageek/CoreSpice.git",
-    revision: "efa58d49c005ca83e88146ccf78a8f4f6f430651"
+    revision: "fb0729a0d742e1b4323b7d4ba02000c99e9b9ffc"
 )
 
 let package = Package(
