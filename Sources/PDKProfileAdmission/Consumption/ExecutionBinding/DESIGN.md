@@ -21,9 +21,9 @@ SPICE/Liberty nor observes numerical operating conditions or grants qualificatio
 |---|---|---|---|---|
 | [Consumption](../DESIGN.md) | parent | CP-01..06 and retained stage projection | Strict inner graph comparison | Do not weaken preprocessing or corner equality |
 | [Profile values](../../../PDKCore/Profile/DESIGN.md) | depends on | Selection/source/runtime authority and schema-1 wire values | Neutral occurrence binding | Wire data is not domain execution authority |
-| [Core preparation](../../../../../CoreSpice/Sources/CoreSpiceIO/SimulationPreparation/DESIGN.md) | used by | Prepared actual source graph | Circuit-to-library entries | Preserve inherited parameter identity and physical directive position |
-| [STA preparation](../../../../../TimingEngine/Sources/STAEngine/PreparedExecution/DESIGN.md) | used by | Owned per-corner Liberty source selection | Direct root entries | No fabricated named process observation |
-| [Host](../../../../../Xcircuite/Sources/Xcircuite/ProfileExecution/DESIGN.md) | used by | Exact prepared execution, evidence publication | Authenticated composition | Decoded claims are not prepared owners |
+| [Core preparation](../../../../../../Products/CoreSpice/Sources/CoreSpiceIO/SimulationPreparation/DESIGN.md) | used by | Prepared actual source graph | Circuit-to-library entries | Preserve inherited parameter identity and physical directive position |
+| [STA preparation](../../../../../../Products/TimingEngine/Sources/STAEngine/PreparedExecution/DESIGN.md) | used by | Owned per-corner Liberty source selection | Direct root entries | No fabricated named process observation |
+| [Host](../../../../../../Platform/Xcircuite/Sources/Xcircuite/ProfileExecution/DESIGN.md) | used by | Exact prepared execution, evidence publication | Authenticated composition | Decoded claims are not prepared owners |
 
 ## Architecture
 
@@ -183,7 +183,7 @@ Liberty grammar or numerical operation.
 
 Retained registry, build logs, nonzero method event streams, exact consumed lock
 and toolchain/scope summary reside in
-[PN5.6.1 evidence](../../../../../.verification/runs/pn561-execution-binding-20261009/summary.json).
+[PN5.6.1 evidence](../../../../../../.verification/runs/pn561-execution-binding-20261009/summary.json).
 Existing local mirrors and preexisting Foundation/CoreSpice edit states were used
 in the same retained scratch; the caller's `Package.resolved` bytes were restored.
 No new dependency source changes, push or tag are part of this proof.

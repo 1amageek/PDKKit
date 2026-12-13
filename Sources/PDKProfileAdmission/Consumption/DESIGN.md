@@ -32,7 +32,7 @@ with their existing owners.
 | [Admission](../Admission/DESIGN.md) | depends on | Checked roots, nodes, events and source facts | Immutable graph and byte owners | Use observed occurrence links, not guessed Core parent context |
 | [Profile values](../../PDKCore/Profile/DESIGN.md) | depends on | Consumer requirement, contextual consumption records and bounded digest | Untrusted wire values | Observations preserve independent optional and signed layer fields losslessly; physical validity remains domain-owned |
 | [ExecutionBinding](ExecutionBinding/DESIGN.md) | child | External-entry and full-execution source binding | Connect domain occurrences to the strict projection | Standalone matching does not establish execution binding |
-| [Xcircuite](../../../../Xcircuite/Sources/Xcircuite/DESIGN.md#proposed-exact-pdk-profile-handoff) | used by | Explicit stage subset and retained result | Host stage composition | Domain capability and resume remain host-owned |
+| [Xcircuite](../../../../../Platform/Xcircuite/Sources/Xcircuite/DESIGN.md#proposed-exact-pdk-profile-handoff) | used by | Explicit stage subset and retained result | Host stage composition | Domain capability and resume remain host-owned |
 
 ## Architecture
 

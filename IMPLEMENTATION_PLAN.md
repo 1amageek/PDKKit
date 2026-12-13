@@ -7,7 +7,7 @@ result parity, artifact provenance and evidence handoff. They do not establish
 complete executable process semantics. The public LEF view now retains the
 standard-owned typed physical document with source identity. Native consumption
 and required process-profile coverage remain in
-[the system task](../PROGRESS.md), before process-constrained native closure.
+[the system task](../../PROGRESS.md), before process-constrained native closure.
 Provider process execution, independent trust and human approval retain their
 existing owners.
 

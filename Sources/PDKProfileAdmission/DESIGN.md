@@ -37,7 +37,7 @@ codecs. It is not a new framework, technology IR, storage layer or flow facade.
 | [Consumption](Consumption/DESIGN.md) | child | Non-overridable stage projection and actual comparison | PA-06 implementation | Retain the admitted parent; wire consumption remains untrusted |
 | [Validation](../PDKValidation/DESIGN.md) | used by | Admission plus current inventory validation | Status/evidence composition | Inspection flags cannot weaken profile requirements |
 | [SPICE profile inspection](../PDKSpiceProfileInspection/DESIGN.md) | used by | Source context and exact resolver | Grammar-owned includes | No second SPICE parser |
-| [Xcircuite](../../../Xcircuite/DESIGN.md) | used by | Profile/consumer claims | Run composition | Host status cannot replace domain checks |
+| [Xcircuite](../../../../Platform/Xcircuite/DESIGN.md) | used by | Profile/consumer claims | Run composition | Host status cannot replace domain checks |
 
 ## Architecture
 

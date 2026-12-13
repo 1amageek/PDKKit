@@ -5,7 +5,7 @@ Updated: 2026-10-01
 Manifest, discovery, inspection and evidence-handoff slices are implemented.
 LEF inspection retains typed physical declarations and rejects unretained
 grammar; executable process capability still requires native consumer evidence.
-The active cross-package graph is [LSI PROGRESS.md](../PROGRESS.md).
+The active cross-package graph is [LSI PROGRESS.md](../../PROGRESS.md).
 
 ## Remaining tasks
 

@@ -24,8 +24,8 @@ path references or hidden overrides.
 |---|---|---|---|---|
 | [PDKKit](../../DESIGN.md) | parent | Standalone host composition | Optional adapter | No UI or flow runtime dependency |
 | [Admission](../PDKProfileAdmission/DESIGN.md) | depends on | Source inspecting and dependency resolving | Exact acquisition authority | No arbitrary filesystem resolver |
-| [CoreSpiceIO](../../../CoreSpice/Sources/CoreSpiceIO/DESIGN.md) | depends on | Bounded caller-owned source intake | Loaded deck and capture inventory | Existing loadFile alone does not enforce an expected graph |
-| [CoreSpiceParserSPICE](../../../CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md) | depends on | Grammar and checked dependency events | Includes/sections/conditionals | Unknown required grammar remains blocked |
+| [CoreSpiceIO](../../../../Products/CoreSpice/Sources/CoreSpiceIO/DESIGN.md) | depends on | Bounded caller-owned source intake | Loaded deck and capture inventory | Existing loadFile alone does not enforce an expected graph |
+| [CoreSpiceParserSPICE](../../../../Products/CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md) | depends on | Grammar and checked dependency events | Includes/sections/conditionals | Unknown required grammar remains blocked |
 | [Standard inspection](../PDKStandardViews/StandardInspection/DESIGN.md) | coordinates with | Structural inspection versus profile admission | Handwritten SPICE intake migration | Names/counts do not prove a closed graph |
 
 ## Architecture
@@ -95,9 +95,9 @@ intake/events; standalone CLI and consumer composition follow after both pass.
 ### Bounded lower-contract composition
 
 The exact lower requirements are owned by
-[Parser](../../../CoreSpice/Sources/CoreSpiceParser/DESIGN.md#bounded-contextual-source-contract),
-[ParserSPICE](../../../CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md#bounded-profile-grammar)
-and [IO](../../../CoreSpice/Sources/CoreSpiceIO/DESIGN.md#bounded-profile-source-intake).
+[Parser](../../../../Products/CoreSpice/Sources/CoreSpiceParser/DESIGN.md#bounded-contextual-source-contract),
+[ParserSPICE](../../../../Products/CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md#bounded-profile-grammar)
+and [IO](../../../../Products/CoreSpice/Sources/CoreSpiceIO/DESIGN.md#bounded-profile-source-intake).
 Existing post-await event/count-only APIs do not meet this assumption.
 
 Proposed concrete provider: `LocalPDKSpiceProfileInspector`, conforming directly to
@@ -275,7 +275,7 @@ numerical diode preparation or convert inventory into execution eligibility.
 Supported SPICE/Liberty standard inspection remains a separate public scope;
 Liberty checked profiles still use the injected Timing-owned inspector.
 
-The lower [ParserSPICE diode/scalar-temperature contract](../../../CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md#designed-diode-source-admission)
+The lower [ParserSPICE diode/scalar-temperature contract](../../../../Products/CoreSpice/Sources/CoreSpiceParserSPICE/DESIGN.md#designed-diode-source-admission)
 owns named diode assignments and one scalar TEMP value. A located refusal from
 that lower grammar is propagated as lower capability/syntax evidence, not used
 to redefine PDK standard-view coverage or claim that full process semantics are
@@ -296,7 +296,7 @@ profile parser, preprocessing, parsed-source, and resource-accounting contracts,
 which remain compatible. It does not construct transient options, select an
 integration method, prepare simulations, or execute numerical analyses; no PDK
 caller migration or parser-identity change follows from this adoption. The lower
-[IO method contract](../../../CoreSpice/Sources/CoreSpiceIO/DESIGN.md#preferred-transient-integration-method)
+[IO method contract](../../../../Products/CoreSpice/Sources/CoreSpiceIO/DESIGN.md#preferred-transient-integration-method)
 owns the renamed public field and its execution meaning.
 
 Verification builds the existing test bundle on the normal exact source-control

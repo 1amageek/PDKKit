@@ -10,7 +10,7 @@ oracle comparison and a local assessment evidence handoff.
 The implementation is intentionally manifest-driven: the manifest is the typed
 semantic index, while standard-format files remain immutable artifacts whose
 bytes are verified by digest and size.
-Parent: [LSI](../DESIGN.md). The affected child is
+Parent: [LSI](../../DESIGN.md). The affected child is
 [PDKStandardViews](Sources/PDKStandardViews/DESIGN.md), alongside the independently
 buildable [PDKSourceCapture](Sources/PDKSourceCapture/DESIGN.md) admission module.
 Manifest validation is owned by [PDKValidation](Sources/PDKValidation/DESIGN.md).
@@ -112,7 +112,7 @@ Inspection remains distinct from engine capability and process qualification.
 
 | Design | Relationship | Contract Used | Summary | Cautions |
 |---|---|---|---|---|
-| [LSI](../DESIGN.md) | Parent | Exact process evidence | Platform composition | Inventory does not establish production closure |
+| [LSI](../../DESIGN.md) | Parent | Exact process evidence | Platform composition | Inventory does not establish production closure |
 | [PDKCore](Sources/PDKCore/DESIGN.md) | Child | Manifest and asset identity | Declaration checks and resolution | Resolution does not authenticate declarations |
 | [PDKDiscovery](Sources/PDKDiscovery/DESIGN.md) | Child | Discovered/exact manifest loading and invocation-bounded candidate/decode entrypoints | Reference-construction owner | Legacy loading does not prove invocation bounds |
 | [PDKStandardViews](Sources/PDKStandardViews/DESIGN.md) | Child | Retained standard semantics | Inspection boundary | Unsupported grammar fails explicitly |
@@ -121,12 +121,12 @@ Inspection remains distinct from engine capability and process qualification.
 | [PDKProfileAdmission](Sources/PDKProfileAdmission/DESIGN.md) | Child | Checked exact profile admission and stage consumption comparison | Independent host module without Engine codecs | Native format adapters and host adoption remain separate |
 | [PDKSpiceProfileInspection](Sources/PDKSpiceProfileInspection/DESIGN.md) | Child | CoreSpice grammar adapter | Optional standalone host product | No CoreSpice-to-PDK reverse dependency |
 | [PDKKitCLICore](Sources/PDKKitCLICore/DESIGN.md) | Child | Standalone command composition and scoped output | Bounded profile commands implemented; macOS runtime verified | Actual output delivery is part of completion |
-| [PDKDesignDatabaseIntegration](../PDKDesignDatabaseIntegration/DESIGN.md) | Used by | Canonical exact profile/source retention | Host-only schema/runtime | Existing database locks/plans remain authoritative |
+| [PDKDesignDatabaseIntegration](../../Integration/PDKDesignDatabaseIntegration/DESIGN.md) | Used by | Canonical exact profile/source retention | Host-only schema/runtime | Existing database locks/plans remain authoritative |
 | [LEF](../swift-mask-data/Sources/LEF/DESIGN.md) | Depends on | LEFDocument and typed errors | Standard physical schema ownership | Consumers must resolve process names and capability |
 
 ## Verification and Change Impact
 
-The package manifest consumes the [CoreSpice host deployment contract](../CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
+The package manifest consumes the [CoreSpice host deployment contract](../../Products/CoreSpice/DESIGN.md#responsibilities-and-boundaries) through its exact dependency closure. Changes to that contract require resolution and affected host-product verification.
 
 Identity construction is specified by
 [PDKDiscovery](Sources/PDKDiscovery/DESIGN.md) and its
@@ -252,7 +252,7 @@ actual registered/selected/ended method evidence, independent product builds, re
 profile CLI success/refusal, SQLite reopen/replay, and Host SPICE/STA/resume execution.
 The final Host uses normal URL/exact-revision checkouts with no edited dependencies.
 Standard test preparation and explicit CLI executable binding are owned by the
-[workspace verification contract](../DESIGN.md#verification-and-change-impact).
+[workspace verification contract](../../DESIGN.md#verification-and-change-impact).
 Unchanged lower proofs remain valid; newly adopted assumptions are verified at the
 composing boundary. Native macOS CPU/SQLite is the supported execution scope here;
 no new WASM/Embedded/Metal or physical qualification claim follows from this gate.
@@ -269,10 +269,10 @@ This section owns cross-package sequencing, not child contract definitions.
 | Confirmed current fact | Contract owner and current evidence |
 |---|---|
 | Strict projection/matcher compares declared selected corners and contextual sources | [Consumption](Sources/PDKProfileAdmission/Consumption/DESIGN.md); external-entry child has focused Native evidence |
-| Owned Liberty inspection and prepared STA use the same actual library owner and strict corner join | [Timing prepared execution](../TimingEngine/Sources/STAEngine/PreparedExecution/DESIGN.md), commit e03b2f8; Native CPU behavior is verified independently |
-| Prepared native op/DC/transient applies IC/nodeset and records actual configuration/source context | [CoreSpice native execution](../CoreSpice/Sources/CoreSpice/NativeExecution/DESIGN.md), commit 5e6cafb; Native CPU behavior is verified independently |
-| Canonical profile facet and fresh SQLite replay are verified | [PDK DB runtime](../PDKDesignDatabaseIntegration/Sources/PDKDesignDatabaseRuntimeAdapter/DESIGN.md), commit 65a8f39; Host registration/exact scope authentication is verified in the dedicated profile shard |
-| Host source/configuration/full-lineage adoption and exact DB replay/resume are verified | [Profile execution](../Xcircuite/Sources/Xcircuite/ProfileExecution/DESIGN.md), commits 4948f9e and 6e71bfb; [standard evidence](../Xcircuite/.verification/runs/pn565-profile-database-20261009/standard-path-authority/report.json), 18/18 actual methods |
+| Owned Liberty inspection and prepared STA use the same actual library owner and strict corner join | [Timing prepared execution](../../Products/TimingEngine/Sources/STAEngine/PreparedExecution/DESIGN.md), commit e03b2f8; Native CPU behavior is verified independently |
+| Prepared native op/DC/transient applies IC/nodeset and records actual configuration/source context | [CoreSpice native execution](../../Products/CoreSpice/Sources/CoreSpice/NativeExecution/DESIGN.md), commit 5e6cafb; Native CPU behavior is verified independently |
+| Canonical profile facet and fresh SQLite replay are verified | [PDK DB runtime](../../Integration/PDKDesignDatabaseIntegration/Sources/PDKDesignDatabaseRuntimeAdapter/DESIGN.md), commit 65a8f39; Host registration/exact scope authentication is verified in the dedicated profile shard |
+| Host source/configuration/full-lineage adoption and exact DB replay/resume are verified | [Profile execution](../../Platform/Xcircuite/Sources/Xcircuite/ProfileExecution/DESIGN.md), commits 4948f9e and 6e71bfb; [standard evidence](../../Platform/Xcircuite/.verification/runs/pn565-profile-database-20261009/standard-path-authority/report.json), 18/18 actual methods |
 
 | Sprint | One owned responsibility / non-goal | Dependencies | Falsifiable completion evidence |
 |---|---|---|---|
@@ -300,7 +300,7 @@ and runtime proofs become current only in the corresponding implementation sprin
 
 The cumulative standard verification selected and executed all 18 profile methods
 on the exact normal dependency graph, with pristine ordinary checkouts and no
-edited packages. [Integration evidence](../.verification/runs/pdk-prepared-host-20261009/final-standard-host/verification.json)
+edited packages. [Integration evidence](../../.verification/runs/pdk-prepared-host-20261009/final-standard-host/verification.json)
 records the unchanged Source/test snapshot and current executable CLI proof.
 Resolution uses local Git mirrors of exact commits; it does not prove fresh remote
 fetch, broad unrelated suites, process qualification, Metal, WASM or Embedded.
@@ -323,7 +323,7 @@ PDK methods and 15 typed standard-profile methods (176 total). Eleven actual CLI
 commands retain exact inputs, output bytes and exit receipts. The two initial
 fixture expectation failures (.end and pdk.model descriptor) are retained separately;
 no production behavior was changed to satisfy them. Evidence:
-[01P summary](../.verification/runs/s3-stageIII-20261013-2e1f3af7/pdk01P/summary.json).
+[01P summary](../../.verification/runs/s3-stageIII-20261013-2e1f3af7/pdk01P/summary.json).
 This covers the adopted Core/Mask PDK consumer boundary; final Xcircuite adoption
 and cumulative system verification retain their own authority.
 
@@ -332,7 +332,7 @@ and CoreSpice `74562c4` with unchanged PDK production and test sources. Clean no
 checkouts are consumed by fixed Swift 6.4.0 builds without automatic resolution.
 The existing executable adoption tests retain SPICE propose/admit/replay, exact
 SPICE and Liberty source artifacts/numeric facts, and lower scalar-temperature
-refusal. [Compatibility evidence](../.verification/runs/s3-stageIII-20261013-2e1f3af7/s3m-pdk-native/proof.json)
+refusal. [Compatibility evidence](../../.verification/runs/s3-stageIII-20261013-2e1f3af7/s3m-pdk-native/proof.json)
 keeps the new executable receipts separate from the reused `pdk01P` evidence and
 its original fixture failures. This adds no numerical, whole-process or new
 platform qualification.

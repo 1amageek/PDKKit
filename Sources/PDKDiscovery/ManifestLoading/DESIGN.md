@@ -31,8 +31,8 @@ resolution remain external.
 | [Identity](../../PDKCore/Identity/DESIGN.md) | Depends on | Single-source reference values | Immutable claims and descriptor policy | Claims are not capture receipts |
 | [PDKSourceCapture](../../PDKSourceCapture/DESIGN.md) | Depends on | PDKLocalSourceCapturing, CapturedPDKSource | Admitted immutable bytes and cleanup | No unknown-identity read API is assumed |
 | [CircuiteFoundation](../../../../CircuiteFoundation/DESIGN.md) | Depends on | ArtifactReferencing and content identity | Fixed public reference discovery | No private API or upstream change |
-| [Workspace architecture](../../../../DESIGN_WORKSPACE_ARCHITECTURE.md) | Coordinates with | Exact input resolution | Xcircuite supplies fixed reference and availability | A path cannot replace an existing identity |
-| [Database architecture](../../../../DESIGN_DATABASE_ARCHITECTURE.md) | Coordinates with | Exact revision/content dependency lock | Existing identity persistence | No duplicate lock implementation |
+| [Workspace architecture](../../../../../DESIGN_WORKSPACE_ARCHITECTURE.md) | Coordinates with | Exact input resolution | Xcircuite supplies fixed reference and availability | A path cannot replace an existing identity |
+| [Database architecture](../../../../../DESIGN_DATABASE_ARCHITECTURE.md) | Coordinates with | Exact revision/content dependency lock | Existing identity persistence | No duplicate lock implementation |
 
 ## Architecture
 
@@ -169,16 +169,16 @@ Pre-migration observations retained as regression requirements:
 | Builder decodes one read, then independently references the path | `8e1faf2:Sources/PDKCore/PDKManifestReferenceBuilder.swift` (removed) |
 | CLI inspect repeats decode/hash split | [PDKKitInspectCommand](../../PDKKitCLICore/PDKKitInspectCommand.swift) |
 | Resolved asset can hold divergent digest representations | [PDKResolvedAsset](../../PDKCore/Identity/PDKResolvedAsset.swift) |
-| Xcircuite resolves an identity, then rebuilds through a path | [PDK validation stage](../../../../Xcircuite/Sources/Xcircuite/PDKValidationFlowStageExecutor.swift) |
-| Database already stores exact source identities | [PDKDatabaseProcessState](../../../../PDKDesignDatabaseIntegration/Sources/PDKDesignDatabaseSchema/PDKDatabaseProcessState.swift) |
+| Xcircuite resolves an identity, then rebuilds through a path | [PDK validation stage](../../../../../Platform/Xcircuite/Sources/Xcircuite/PDKValidationFlowStageExecutor.swift) |
+| Database already stores exact source identities | [PDKDatabaseProcessState](../../../../../Integration/PDKDesignDatabaseIntegration/Sources/PDKDesignDatabaseSchema/PDKDatabaseProcessState.swift) |
 
 The retained native public-API probe reproduced mixed process/digest generations
 using a same-size, same-inode write with a restored fixed mtime, and contradictory
 resolved-asset projections. Its first attempt detected a timestamp precision
 change and correctly failed discovery; a fixed integral timestamp made the
 metadata-preserving counterexample deterministic. See
-[probe](../../../../.verification/runs/pdk-reference-design/probe.py) and
-[successful execution](../../../../.verification/runs/pdk-source-foundation/reference-design-counterexamples-stable-time.json).
+[probe](../../../../../.verification/runs/pdk-reference-design/probe.py) and
+[successful execution](../../../../../.verification/runs/pdk-source-foundation/reference-design-counterexamples-stable-time.json).
 This proves current counterexamples; it does not verify the proposed implementation.
 
 Behavioral proof ownership:

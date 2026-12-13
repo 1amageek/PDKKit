@@ -22,7 +22,7 @@ portable, WASM or Embedded capability claim.
 | [PDKCore](../DESIGN.md) | parent | Existing manifest, asset and corner types | Value composition | Existing mutable values are copied into immutable profile storage |
 | [Identity](../Identity/DESIGN.md) | depends on | PDKReference, ArtifactReference | Full exact identity | ArtifactID does not replace descriptor equality |
 | [Profile admission](../../PDKProfileAdmission/DESIGN.md) | used by | Profile definition and claim | Behavioral admission | A decoded claim is not admitted evidence |
-| [Database integration](../../../../PDKDesignDatabaseIntegration/DESIGN.md) | used by | Location-independent claims | Canonical retention | Does not introduce another dependency lock |
+| [Database integration](../../../../../Integration/PDKDesignDatabaseIntegration/DESIGN.md) | used by | Location-independent claims | Canonical retention | Does not introduce another dependency lock |
 
 ## Architecture
 
