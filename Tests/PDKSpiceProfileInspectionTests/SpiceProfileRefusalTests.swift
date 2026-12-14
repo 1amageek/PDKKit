@@ -6,8 +6,16 @@ import Testing
 
 @Suite(.timeLimit(.minutes(1)))
 struct SpiceProfileRefusalTests {
-    @Test func lowerScalarTemperatureRefusalRetainsPhysicalLocation() async throws {
+    @Test func numericTemperatureListCannotSupplyAScalarFact() async throws {
         let fixture = try await SpiceProfileFixture.make(files: ["root": "* root\n.temp 25 30\n.model m D\n"])
+        defer { fixture.remove() }
+        await #expect(throws: PDKProfileAdmissionError.inspection(.unsupportedSemantics)) {
+            try await fixture.admit()
+        }
+    }
+
+    @Test func mixedTemperatureListRetainsPhysicalLocation() async throws {
+        let fixture = try await SpiceProfileFixture.make(files: ["root": "* root\n.temp 25 {ambient}\n.model m D\n"])
         defer { fixture.remove() }
         do { _ = try await fixture.admit(); Issue.record("Lower grammar refusal was lost") }
         catch let error as PDKProfileAdmissionError {
@@ -16,7 +24,7 @@ struct SpiceProfileRefusalTests {
             }
             #expect(diagnostic.sourceKey == "root")
             #expect(diagnostic.line == 2)
-            #expect(diagnostic.diagnostic.summary.contains("Temperature sweeps"))
+            #expect(diagnostic.diagnostic.summary.contains("Temperature families require finite literal values"))
         }
     }
 

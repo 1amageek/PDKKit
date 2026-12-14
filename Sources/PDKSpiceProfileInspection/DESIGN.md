@@ -266,7 +266,17 @@ Resource refusal and cancellation retain the candidate error contract. One
 focused candidate method owns actual identity equivalence, zero read work,
 shared cumulative accounting/cancellation and last-copy lifetime proof.
 
-## Core07C Exact Adoption
+## Current profile temperature admission
+
+The pinned CoreSpice parser accepts one scalar or an ordered list of finite
+literal temperatures. A mixed expression and literal list must retain the
+parser diagnostic, source key and physical line. Discovery may propose a
+valid list. PDKSpiceFactProjection accepts only an observed numeric scalar,
+so admission of a list must return unsupported semantics without a claim.
+No temperature is selected implicitly. SpiceProfileRefusalTests and
+ProfileExactAdoptionCLITests exercise both boundaries.
+
+## Historical Core07C Exact Adoption
 
 The adopted CoreSpice revision preserves the public parseProfile/contextual source
 and raw ParsedModel interfaces used by this adapter. PDK retains exact source

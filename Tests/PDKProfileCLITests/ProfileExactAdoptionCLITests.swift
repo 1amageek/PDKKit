@@ -86,11 +86,31 @@ struct ProfileExactAdoptionCLITests {
         #expect(inspection.unitDeclarations == ["time_unit": "1ns", "voltage_unit": "1V"])
     }
 
-    @Test func executablePropagatesLowerScalarTemperatureRefusal() async throws {
-        let fixture = try await ProfileCLIFixture.make(rootSpiceText: "* root\n.temp 25 30\n.model m D\n")
+    @Test func numericTemperatureListCanBeProposedButCannotBeAdmitted() async throws {
+        let executable = try ProfileCLIFixture.executable()
+        var fixture = try await ProfileCLIFixture.make(rootSpiceText: "* root\n.temp 25 30\n.model m D\n")
+        defer { fixture.cleanup() }
+        let proposed = try await fixture.execute("propose", executable: executable)
+        try #require(proposed.exitCode == 0)
+        let draft = try ProfileCLIFixture.envelope(proposed.standardOutput)
+        #expect(draft["claim"] == nil || draft["claim"] is NSNull)
+        let definition = try ProfileCLIFixture.field(PDKProfileDefinition.self, name: "definition", in: draft)
+        try await fixture.adopt(definition)
+        let receipt = try await fixture.execute("admit", executable: executable)
+        try #require(receipt.exitCode != 0)
+        #expect(receipt.standardOutput.isEmpty)
+        let refusal = try ProfileCLIFixture.envelope(receipt.standardError)
+        #expect(refusal["terminalStatus"] as? String == "blocked")
+        #expect(refusal["reason"] as? String == "admission-failure")
+        #expect(refusal["claim"] == nil || refusal["claim"] is NSNull)
+    }
+
+    @Test func executableRejectsMixedTemperatureListDuringDiscovery() async throws {
+        let fixture = try await ProfileCLIFixture.make(rootSpiceText: "* root\n.temp 25 {ambient}\n.model m D\n")
         defer { fixture.cleanup() }
         let receipt = try await fixture.execute("propose", executable: ProfileCLIFixture.executable())
-        #expect(receipt.exitCode != 0)
+        try #require(receipt.exitCode != 0)
+        #expect(receipt.standardOutput.isEmpty)
         let envelope = try ProfileCLIFixture.envelope(receipt.standardError)
         #expect(envelope["terminalStatus"] as? String != "completed")
         #expect(envelope["reason"] as? String != nil)

@@ -427,7 +427,14 @@ The dedicated profile CLI tests bind the built executable explicitly with
 `LSI_PDK_PROFILE_CLI_EXECUTABLE`. When the verification owner supplies
 `LSI_PDK_PROFILE_CLI_EVIDENCE_ROOT`, the test fixture retains each actual command,
 exit code, exact input files and stdout/stderr bytes before temporary cleanup.
+The test fixture polls the child until termination under its existing deadline.
+A terminal observation allows reading the exit code and files immediately.
+Only exceptional cleanup of a running child requires termination and reaping.
 This test-owned audit output does not participate in profile identity or invocation
 accounting and is not production qualification evidence. Supported SPICE/Liberty
 standard-view commands and SPICE/JSON profile replay are verified independently;
 located lower parser refusals remain lower capability evidence.
+
+The success-only fixture stops at a typed command failure. A definition or
+claim must be a JSON object before decoding. A diagnostic envelope with a null
+payload must remain a test failure even when the underlying parser refuses.

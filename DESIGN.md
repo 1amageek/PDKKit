@@ -305,9 +305,9 @@ records the unchanged Source/test snapshot and current executable CLI proof.
 Resolution uses local Git mirrors of exact commits; it does not prove fresh remote
 fetch, broad unrelated suites, process qualification, Metal, WASM or Embedded.
 
-### Stage III Exact Core/Mask Consumer Adoption
+### Historical Stage III Exact Core/Mask Consumer Adoption
 
-The Core07C and current Mask revisions are adopted together with PDK-owned
+The Core07C and then-current Mask revisions were adopted together with PDK-owned
 consumer evidence. The public SPICE profile grammar interfaces remain compatible;
 no numerical diode admission is introduced into PDK inventory. The adapter's
 [exact adoption contract](Sources/PDKSpiceProfileInspection/DESIGN.md#core07c-exact-adoption)
@@ -336,3 +336,199 @@ refusal. [Compatibility evidence](../../.verification/runs/s3-stageIII-20261013-
 keeps the new executable receipts separate from the reused `pdk01P` evidence and
 its original fixture failures. This adds no numerical, whole-process or new
 platform qualification.
+## Exact public dependency candidate
+
+The prior public `1050fef9325df488d4de32ed3f078686d9e12d1a` candidate retains
+all 477 production and test paths from the
+qualified `9f54fd1485995e0f9b9068037e9cc551a95d0b9a` candidate, whose implementation
+matches public `4bd00d6c7cecc5ef1d5854d60f310fb94a3045b9`. Its sole Git parent is
+that public PDKKit commit. The original qualified candidate and development
+graph remain unchanged.
+
+Its exact public dependency floor is CircuiteFoundation
+`5f132c58209123433e0e479e1ea61096e46061ba`, swift-mask-data
+`a1104f119ec9b8c11bc27e7040bef7a44245f351`, and CoreSpice
+`cfcadac5aeff5d95681d2d91c0bf3e75bd35f169`. The CoreSpice prerequisite publishes
+the same implementation and public CoreSpiceIO boundary as the former private
+`bb754369fd2e4796eb4ac44ba07856565529a797` pin, with an already public parent
+and finite source-publication scope. It does not establish complete simulator
+release, validated circuit flow, or all-phase/all-history guarantees.
+
+These exact dependency commits are published. Qualification of that prior candidate
+required a fresh public-URL-only dependency solve and the unchanged 39 SPICE
+and 15 standard-profile tests. No availability mirror, path dependency, edited
+workspace, or reused dependency product is permitted in that qualification.
+Historical local-mirror qualification retains its original scope and is not
+relabelled as public-graph evidence.
+
+MIT publication of PDKKit-owned code was explicitly authorized on 2026-10-19.
+Dependency licenses/notices and third-party content retain their own authority.
+The original CoreSpiceIO parseProfile consumer calls and source/resource lifecycle
+remain unchanged. Focused SPICE admission/refusal/resource/candidate and standard
+technology-consumer tests qualify their executed paths only; no whole-PDK,
+foundry, external tool or whole-platform qualification is implied.
+
+
+### Technology Root-Key Source Prerequisite
+
+The isolated successor of public `1050fef9325df488d4de32ed3f078686d9e12d1a`
+restores the original owned standard-family decoder compatibility under
+[ProfileInspection](Sources/PDKStandardViews/ProfileInspection/DESIGN.md#technology-root-key-compatibility-candidate).
+It now selects published Mask `67410f834bdfa8a098c2ec0bfe3675210f658277`;
+fresh public dependency resolution and 19 standard-profile plus 11 bounded-decoder
+declarations passed with zero skips. The child records the finite scope; one
+scoped review remains required before publication.
+No prior SPICE or standard-profile test result is promoted to this candidate;
+CoreSpicecfc, CircuiteFoundation5f, source identities and owned MIT terms remain
+unchanged. This is a finite typed-data prerequisite, not process qualification.
+
+
+## Historical CoreSpice Public Source-Floor Alignment
+
+This pin-only successor of public PDKKit
+`f59dfd1dbdd20545ddf97e6a0ab9a956ad7ca809` selects published CoreSpice
+`40eefa8efe9960def7d7151298e96f898cbebab2`. PDKKit production sources, tests,
+resources, API and MIT/third-party license boundaries remain identical to that
+public parent. CircuiteFoundation and Mask retain their existing exact pins.
+The grammar/resource/lifetime contract remains owned by
+[PDKSpiceProfileInspection](Sources/PDKSpiceProfileInspection/DESIGN.md); this
+package does not execute Native Flow or duplicate simulator physics.
+
+The changed assumption is the exact CoreSpiceIO dependency source. Qualification
+requires a canonical HTTPS-only resolved graph and the unchanged
+`PDKSpiceProfileInspectionTests` / `SpiceCandidateDiscoveryTests` path: contextual
+source/section/alias capture, strict refusal, cumulative work/cancellation and
+last-copy lifetime. The expected existing scope is 13 declarations / 15 cases,
+with no skips. Unchanged standard-data and numerical proofs retain their own
+source assumptions; this change does not claim new foundry, circuit-flow,
+all-phase/all-history or complete simulator release guarantees.
+
+Only the manifest pin and these current dependency notes change. The generated
+canonical lock is retained as qualification evidence rather than added to this
+library's published tracked inventory. All other tracked blobs/modes and
+license/notices must match the sole public parent before the scoped pin-only
+publication review.
+
+
+## Prior Cancellation Dependency Alignment
+
+This pin-only successor starts at public PDKKit `a538326cec683bbd41a971c123d817e6093233e3`.
+All production/test/resource bytes, modes, products and license boundaries remain
+unchanged. The following exact published selectors reconcile the same Core graph:
+
+| Dependency | Exact revision |
+|---|---|
+| CoreSpice | `5fa29e8accb1ff9de0d1e5f8bc9efe128accf0b7` |
+
+The transitive CoreSpice revision is `5fa29e8accb1ff9de0d1e5f8bc9efe128accf0b7`. Its only
+production change from `40eefa8e` checks per-call cancellation after the first
+Native voltage-observation reservation, before metadata reservation. It changes
+no public API, parser, STA, PDK or Logic semantics. PDK source inspection uses
+`SPICEParser.parseProfile`; CoreSpiceIO has no dependency on the CoreSpice target
+that owns Native Flow. Timing uses its own STA/PDK products, and Logic required
+STA and replay use NativeSTAEngine. These consumer paths cannot call the changed
+Native Flow observation assembly.
+
+Fresh canonical HTTPS resolution and exact source preservation establish this
+mechanical compatibility step without paths, mirrors or edited dependencies.
+Existing consumer runtime receipts retain their original graph scope; no tests
+or builds are reported as rerun here. CoreSpice owns the demonstrated first-
+reservation cancellation red/green and finding-only recheck. The final Physical
+consumer compile/runtime owns integration on the reconciled graph, not these
+pin-only publications. No new physical/history/process or release guarantee is
+granted. The generated lock remains qualification-only and is not published.
+
+
+## Historical Source Containment Dependency Alignment
+
+This pin-only successor starts at public PDKKit `d27217e8312c072f4fde731d722e48f3040d5a5b`.
+All production/test/resource bytes, modes, products and license boundaries remain
+unchanged. Exact published selectors are:
+
+| Dependency | Exact revision |
+|---|---|
+| CoreSpice | `70ebb46d96edf58a173fccc3f76ccb163076238f` |
+
+The transitive CoreSpice revision is `70ebb46d96edf58a173fccc3f76ccb163076238f`. Its only
+production change from `5fa29e8a` accepts identical valid finite source-enclosure
+endpoints before applying the existing directed containment test. No public API,
+parser, PDK, STA or Logic value contract changes. PDK uses
+`CoreSpiceIO.SPICEParser.parseProfile`; CoreSpiceIO does not depend on the target
+owning Native Flow. Timing uses STA/PDK products, and Logic required STA and
+replay use NativeSTAEngine. None of these paths invokes the changed Flow assembly.
+
+Fresh canonical HTTPS resolution and exact source preservation qualify this
+mechanical pin reconciliation without paths, mirrors or edited dependencies.
+Existing consumer runtime receipts retain their original graph scope; builds and
+tests are not rerun or claimed on this successor graph. CoreSpice owns the actual
+identical-enclosure red/green and scoped review. Final Physical consumer execution
+owns integration. This grants no new full-history, physical-root or release
+guarantee. The generated lock remains qualification-only and is not published.
+
+
+## Historical Simulation-Parameter Dependency Alignment
+
+This pin-only successor starts at public `ef26637aad6507bd4544d6958486bdcae0fba147`.
+All production, test, resource, product, mode and license contracts are retained.
+
+| Dependency | Published revision |
+|---|---|
+| CoreSpice | `82eb35e8bc57402880db3529c8a1dc2045349d87` |
+
+The resolved CoreSpice source is `82eb35e8bc57402880db3529c8a1dc2045349d87`.
+CircuiteFoundation remains `5f132c58209123433e0e479e1ea61096e46061ba`;
+swift-osdi remains stable `1.2.0`. PDK controlled-decoder source from public
+`ef26637aad6507bd4544d6958486bdcae0fba147` is retained. CoreSpice owns its
+simulation-parameter correction and focused qualification. Prior consumer runtime
+receipts retain their original graph scope and are reused only for unchanged
+source and assumptions. This step records canonical public dependency resolution;
+no numerical build or test is claimed as rerun. The final Physical consumer owns
+compiled/runtime integration on this graph. No stable tag or broader physical,
+interval or history qualification is granted. The tracked lock records this graph.
+
+## Current Stable Dependency Alignment
+
+This metadata-only successor retains the qualified caller-context implementation
+at local `b187c4601a1c11c501aed2cdfdecd372f2f5d0c3`, whose sole parent is public
+`f42dfe9c0650347cdd7d12c269055b8c35c147e3`. All production, test, resource,
+product, mode and license contracts remain unchanged from that implementation.
+The current public dependency selectors are:
+
+| Direct dependency | Exact public selection |
+|---|---|
+| CircuiteFoundation | Stable `26.1021.1` / `7b5ab9cfcd89eccd04e98fb8355bd8ed4d5596c3` |
+| swift-mask-data | `4d6f160e405707220589ea0fcbf71c959204b610` |
+| CoreSpice | `2b22cd478a03e2d119587d583b3e8e8a870f3de8` |
+
+CoreSpice selects stable SDK `1.2.2` and ToolQualification `26.1021.1`; these
+remain transitive dependencies. This alignment adds no direct SDK,
+ToolQualification or LogicDesign edge. The tracked lock must come from fresh
+canonical HTTPS resolution with clean source-control checkouts and no edited,
+path or mirror overrides. It records the actual transitive graph.
+
+Qualification of this metadata step consists of exact source preservation,
+canonical public resolution and unchanged dependency-contract composition.
+Foundation's additive controlled digest construction and decoding context leave
+existing PDK parser/decoder behavior unchanged. The caller-context implementation
+retains its own original focused qualification; earlier discovery, technology,
+controlled-manifest and failure-retention runtime receipts retain their original
+source, fixture and graph scopes. No PDK build or runtime is claimed on this
+successor graph. Timing's actual bounded saved-result decoding owns the new
+Foundation/context composition check, and final Physical execution owns its
+new composed graph. No numerical solver or physics is duplicated.
+
+These finite source/decode/refusal and retained-owner contracts do not establish
+whole-PDK, foundry, all-corner circuit, interval or history qualification.
+CoreSpice owns its own source and simulator qualification.
+
+## Workspace history reconciliation
+
+Retain the Current Stable Dependency Alignment above, including its lock,
+and the controlled manifest decoder and accounting from upstream 82fddd5.
+The earlier revision selectors remain reproducible in their own commits.
+The combined test set also exercises the local SPICE model facts, explicit
+refusals and CLI proposal, admission and replay. Use the
+[current temperature contract](Sources/PDKSpiceProfileInspection/DESIGN.md#current-profile-temperature-admission)
+for this graph. Verify the invariant that
+the merged production Swift sources are byte-identical to upstream.
+No process qualification or release decision follows from this merge.

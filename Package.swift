@@ -3,17 +3,17 @@ import PackageDescription
 
 let swiftMaskDataDependency: Package.Dependency = .package(
     url: "https://github.com/1amageek/swift-mask-data.git",
-    revision: "83c926044838fe12f579bc9d2526a8e55899fa60"
+    revision: "4d6f160e405707220589ea0fcbf71c959204b610"
 )
 
 let circuiteFoundationDependency: Package.Dependency = .package(
     url: "https://github.com/1amageek/CircuiteFoundation.git",
-    revision: "c952ac5ebe3c21bf0cbd6d6ac239130efd732b3a"
+    exact: "26.1021.1"
 )
 
 let coreSpiceDependency: Package.Dependency = .package(
     url: "https://github.com/1amageek/CoreSpice.git",
-    revision: "600ca4f80d8a69e49600a7c8ea5ce30e970a2714"
+    revision: "2b22cd478a03e2d119587d583b3e8e8a870f3de8"
 )
 
 let package = Package(

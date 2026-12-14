@@ -217,3 +217,65 @@ resolution whenever it is part of their reproducibility contract.
 See `MILESTONES.md`, `CAPABILITY_REPORT.md`, `DESIGN.md`, `INTERFACES.md` and
 `IMPLEMENTATION_PLAN.md` for the implementation boundary and qualification
 limitations.
+
+## Exact public dependency candidate
+
+The prior public `1050fef9325df488d4de32ed3f078686d9e12d1a` candidate
+preserves all 477 production and test paths and the owned-code
+MIT grant of qualified candidate `9f54fd1485995e0f9b9068037e9cc551a95d0b9a`,
+with public `4bd00d6c7cecc5ef1d5854d60f310fb94a3045b9` as its sole Git parent.
+Its CoreSpice dependency selects published
+`cfcadac5aeff5d95681d2d91c0bf3e75bd35f169`; CircuiteFoundation and swift-mask-data
+retain their exact qualified pins. See the [dependency contract](DESIGN.md#exact-public-dependency-candidate)
+for the full public source floor and unchanged 54-test qualification requirement.
+This adoption does not enlarge CoreSpice's finite source-prerequisite claims or
+establish whole-PDK, foundry, circuit-flow, or all-phase/all-history guarantees.
+
+MIT publication of PDKKit-owned code was explicitly authorized on 2026-10-19.
+Dependency licenses/notices and third-party content retain their own authority.
+The original CoreSpiceIO parseProfile consumer calls and source/resource lifecycle
+remain unchanged. Focused SPICE admission/refusal/resource/candidate and standard
+technology-consumer tests qualify their executed paths only; no whole-PDK,
+foundry, external tool or whole-platform qualification is implied.
+
+
+## Technology root-key compatibility candidate
+
+This isolated source candidate restores the original owned decoder's six TechIR
+root-key admissions. The [owning contract](Sources/PDKStandardViews/ProfileInspection/DESIGN.md#technology-root-key-compatibility-candidate)
+retains strict fields, exact source binding and inventory-only semantics.
+The manifest selects published original-source Mask prerequisite
+`67410f834bdfa8a098c2ec0bfe3675210f658277`. The fresh public graph and focused
+decode/admission/resource tests passed: 19 standard-profile declarations
+(39 cases) plus 11 bounded-decoder declarations, zero skips. Scoped review and
+publication of this successor remain pending. The
+CircuiteFoundation5f/CoreSpicecfc floor and owned MIT grant remain unchanged.
+
+
+## Historical CoreSpice source floor
+
+The [current dependency contract](DESIGN.md#historical-source-containment-dependency-alignment)
+selects CoreSpice `70ebb46d96edf58a173fccc3f76ccb163076238f`.
+This pin-only successor of public `d27217e8312c072f4fde731d722e48f3040d5a5b` preserves
+every implementation, test and resource byte. Earlier runtime receipts retain
+their original graph; final Physical integration owns new consumer execution.
+
+
+## Historical simulation-parameter dependency floor
+
+The [historical dependency contract](DESIGN.md#historical-simulation-parameter-dependency-alignment)
+selects CoreSpice `82eb35e8bc57402880db3529c8a1dc2045349d87`.
+Its CoreSpice source is `82eb35e8bc57402880db3529c8a1dc2045349d87`; CF `5f132c58` and SDK `1.2.0` remain fixed.
+Source behavior is retained; final Physical integration owns new consumer execution.
+
+## Current stable dependency floor
+
+The [current dependency contract](DESIGN.md#current-stable-dependency-alignment)
+selects stable CircuiteFoundation `26.1021.1`, Mask
+`4d6f160e405707220589ea0fcbf71c959204b610`, and public CoreSpice
+`2b22cd478a03e2d119587d583b3e8e8a870f3de8`. SDK `1.2.2` and ToolQualification
+`26.1021.1` remain transitive through CoreSpice. The fresh canonical tracked lock
+records this public graph. Qualified caller-context implementation and all PDK
+source/test/resource bytes are retained from `b187c460`; original runtime
+receipts keep their old graph scope. New-graph execution belongs to the Timing
+bounded saved-result consumer and final Physical integration.

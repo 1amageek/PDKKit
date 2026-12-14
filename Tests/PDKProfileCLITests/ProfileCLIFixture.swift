@@ -168,7 +168,7 @@ struct ProfileCLIFixture {
     }
 
     static func field<T: Decodable>(_ type: T.Type, name: String, in envelope: [String: Any]) throws -> T {
-        let value = try #require(envelope[name])
+        let value = try #require(envelope[name] as? [String: Any])
         return try JSONDecoder().decode(type, from: JSONSerialization.data(withJSONObject: value))
     }
 
@@ -178,7 +178,7 @@ struct ProfileCLIFixture {
         #expect(result.standardOutput.isEmpty)
         #expect(result.standardError.isEmpty)
         let profile = try #require(result.profileResult)
-        #expect(profile.failure == nil)
+        try #require(profile.failure == nil)
         #expect(!profile.isStandardError)
         let output = try #require(profile.output)
         return try Self.envelope(Self.data(output))
@@ -223,8 +223,10 @@ struct ProfileCLIFixture {
         process.standardOutput = stdout; process.standardError = stderr
         try process.run()
         defer {
-            if process.isRunning { kill(process.processIdentifier, SIGKILL) }
-            process.waitUntilExit()
+            if process.isRunning {
+                kill(process.processIdentifier, SIGKILL)
+                process.waitUntilExit()
+            }
         }
         let clock = ContinuousClock(); let deadline = clock.now.advanced(by: .seconds(20))
         while process.isRunning {
@@ -234,7 +236,7 @@ struct ProfileCLIFixture {
             }
             try await Task.sleep(for: .milliseconds(10))
         }
-        process.waitUntilExit()
+        // Polling already observed exit. A second run-loop wait can miss the notification.
         if let evidenceRoot = ProcessInfo.processInfo.environment["LSI_PDK_PROFILE_CLI_EVIDENCE_ROOT"] {
             let run = URL(fileURLWithPath: evidenceRoot).appending(path: token)
             try FileManager.default.createDirectory(at: run, withIntermediateDirectories: true)
