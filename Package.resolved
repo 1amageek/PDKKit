@@ -1,5 +1,5 @@
 {
-  "originHash" : "89d530f2532ec19210a63901d35ef37d6368ecd278fce39c4268a3ff20f6d915",
+  "originHash" : "5f831fa99d705426207c2be31b695e6beb9d0d987fd6b2e441bc5c0479b2ad7c",
   "pins" : [
     {
       "identity" : "circuitefoundation",
@@ -15,7 +15,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/1amageek/CoreSpice.git",
       "state" : {
-        "revision" : "2b22cd478a03e2d119587d583b3e8e8a870f3de8"
+        "revision" : "1c60e695ea2e98baedae1de844c28d7ffc620b99"
       }
     },
     {
@@ -58,8 +58,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/1amageek/swift-osdi.git",
       "state" : {
-        "revision" : "e5909f50a4394cffb37312c30e04302d9decbdc1",
-        "version" : "1.2.2"
+        "revision" : "d8b79384183781efee4e91458e5d0ab71d837e43",
+        "version" : "2.0.0"
       }
     },
     {

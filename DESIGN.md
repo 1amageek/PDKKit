@@ -486,13 +486,13 @@ no numerical build or test is claimed as rerun. The final Physical consumer owns
 compiled/runtime integration on this graph. No stable tag or broader physical,
 interval or history qualification is granted. The tracked lock records this graph.
 
-## Current Stable Dependency Alignment
+## Stable Dependency Alignment at e7744e2
 
 This metadata-only successor retains the qualified caller-context implementation
 at local `b187c4601a1c11c501aed2cdfdecd372f2f5d0c3`, whose sole parent is public
 `f42dfe9c0650347cdd7d12c269055b8c35c147e3`. All production, test, resource,
 product, mode and license contracts remain unchanged from that implementation.
-The current public dependency selectors are:
+The public dependency selectors at that revision were:
 
 | Direct dependency | Exact public selection |
 |---|---|
@@ -523,7 +523,7 @@ CoreSpice owns its own source and simulator qualification.
 
 ## Workspace history reconciliation
 
-Retain the Current Stable Dependency Alignment above, including its lock,
+The reconciliation retained the stable dependency alignment above, its lock,
 and the controlled manifest decoder and accounting from upstream 82fddd5.
 The earlier revision selectors remain reproducible in their own commits.
 The combined test set also exercises the local SPICE model facts, explicit
@@ -532,3 +532,17 @@ refusals and CLI proposal, admission and replay. Use the
 for this graph. Verify the invariant that
 the merged production Swift sources are byte-identical to upstream.
 No process qualification or release decision follows from this merge.
+
+## CoreSpice public dependency for graded sampling
+
+The current [manifest](Package.swift) selects CoreSpice
+`1c60e695ea2e98baedae1de844c28d7ffc620b99`. The [lock](Package.resolved)
+records the transitive swift-osdi 2.0.0 selection. The prior lock remains
+available at e7744e2. This adoption preserves PDK source, test and resource
+contracts. The SDK remains transitive.
+
+The SPICE profile inspector consumes the bounded parser and source graph.
+Numerical sampling remains with CoreSpice. Verify fresh HTTPS resolution,
+exact source identity, contextual parsing and typed refusal, resource limits
+and the executable proposal, admission and replay paths. Physical and Host
+consumers verify their own exact graphs before adoption.
