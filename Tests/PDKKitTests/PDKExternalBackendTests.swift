@@ -50,6 +50,32 @@ struct PDKExternalBackendTests {
         #expect(result.payload.binding?.isValid == true)
     }
 
+    @Test("actions supplied by an external inspector are cleared and its facts are retained")
+    func externalActionsAreCleared() async throws {
+        let request = try standardViewRequest()
+        var supplied = try await LocalPDKStandardViewInspector().execute(request)
+        supplied.payload.findings.append(PDKValidationFinding(
+            severity: .warning, code: "tool.note", message: "Layer M9 is unused.", entity: "M9",
+            suggestedActions: ["approve_pdk"]
+        ))
+        supplied.diagnostics.append(DesignDiagnostic(
+            code: try DiagnosticCode(rawValue: "tool.note"), severity: .warning, summary: "Layer M9 is unused.",
+            suggestedActions: [SuggestedAction(code: "approve_pdk", summary: "Approve the PDK.")]
+        ))
+        let data = try JSONEncoder().encode(supplied)
+        #expect(String(decoding: data, as: UTF8.self).contains("approve_pdk"))
+
+        let result = try await ExternalPDKStandardViewInspector(
+            provider: StaticStandardViewResultProvider(data: data)
+        ).execute(request)
+        let finding = try #require(result.payload.findings.first { $0.code == "tool.note" })
+        #expect(finding.message == "Layer M9 is unused.")
+        #expect(finding.entity == "M9")
+        #expect(result.payload.findings.allSatisfy { $0.suggestedActions.isEmpty })
+        #expect(result.diagnostics.contains { $0.summary == "Layer M9 is unused." })
+        #expect(result.diagnostics.allSatisfy { $0.suggestedActions.isEmpty })
+    }
+
     @Test("external standard-view schema and run mismatches are blocked")
     func externalStandardViewContractMismatchesAreBlocked() async throws {
         let request = try standardViewRequest()

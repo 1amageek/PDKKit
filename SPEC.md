@@ -33,6 +33,9 @@ It is empty for:
 - a construct that this package does not support;
 - cancellation, cleanup failure, and failure of an inspector or external provider.
 
+Actions inside an external inspector's result are cleared, because this package
+cannot establish that they only correct input. Its other fields are unchanged.
+
 Findings and limitations never advise the caller to rerun, inspect, review, use
 another tool or parser, or attach evidence. The message carries the observed fact.
 
@@ -48,4 +51,5 @@ No operation claims qualification, human approval or another product's state.
 | View, oracle, corpus and provider findings return facts and no correction | `PDKToolResponsibilityTests` |
 | Every finding in failed validation output has at most one correction, and it names defective input | `PDKToolResponsibilityTests` |
 | Identity mismatch and capture-limit refusal name the declaration or the limit only | `PDKToolResponsibilityTests` |
+| Actions supplied by an external inspector are cleared and its facts are retained | `PDKExternalBackendTests` |
 | Every listed operation ID has a working command | `PDKToolResponsibilityTests` |

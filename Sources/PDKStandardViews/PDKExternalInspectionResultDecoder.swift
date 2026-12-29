@@ -9,7 +9,7 @@ public struct PDKExternalInspectionResultDecoder: Sendable {
         expectedSchemaVersion: Int,
         expectedRunID: String
     ) throws -> PDKStandardViewInspectionResult {
-        let result: PDKStandardViewInspectionResult
+        var result: PDKStandardViewInspectionResult
         do {
             result = try JSONDecoder().decode(
                 PDKStandardViewInspectionResult.self,
@@ -30,6 +30,11 @@ public struct PDKExternalInspectionResultDecoder: Sendable {
                 actual: result.runID
             )
         }
+        // A foreign action cannot be shown to correct only defective input.
+        result.diagnostics = result.diagnostics.map(\.withoutSuggestedActions)
+        for index in result.payload.findings.indices {
+            result.payload.findings[index].suggestedActions = []
+        }
         return result
     }
 
@@ -38,7 +43,7 @@ public struct PDKExternalInspectionResultDecoder: Sendable {
         expectedSchemaVersion: Int,
         expectedRunID: String
     ) throws -> PDKRuleDeckInspectionResult {
-        let result: PDKRuleDeckInspectionResult
+        var result: PDKRuleDeckInspectionResult
         do {
             result = try JSONDecoder().decode(PDKRuleDeckInspectionResult.self, from: data)
         } catch {
@@ -50,6 +55,25 @@ public struct PDKExternalInspectionResultDecoder: Sendable {
         guard result.runID == expectedRunID else {
             throw PDKExternalInspectionError.runIDMismatch(expected: expectedRunID, actual: result.runID)
         }
+        // A foreign action cannot be shown to correct only defective input.
+        result.diagnostics = result.diagnostics.map(\.withoutSuggestedActions)
+        for index in result.payload.findings.indices {
+            result.payload.findings[index].suggestedActions = []
+        }
         return result
+    }
+}
+
+private extension DesignDiagnostic {
+    /// The same observed facts without the producer's suggested actions.
+    var withoutSuggestedActions: DesignDiagnostic {
+        DesignDiagnostic(
+            code: code,
+            severity: severity,
+            summary: summary,
+            detail: detail,
+            subject: subject,
+            artifactID: artifactID
+        )
     }
 }
