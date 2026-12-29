@@ -48,7 +48,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                     code: "pdk.oracle.input-path-invalid",
                     message: "Oracle expectation path could not be resolved: \(error.localizedDescription)",
                     entity: request.oracleLocator.path,
-                    suggestedActions: ["provide_project_root", "repair_oracle_reference"]
+                    suggestedActions: ["repair_oracle_reference"]
                 )]
             )
         }
@@ -81,7 +81,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                     code: code,
                     message: "Oracle expectation capture failed: \(error).",
                     entity: oracleURL.path,
-                    suggestedActions: ["restore_immutable_artifact", "inspect_capture_failure"]
+                    suggestedActions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
                 )]
             )
         } catch {
@@ -94,8 +94,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                     severity: .blocker,
                     code: "pdk.oracle.capture-failed",
                     message: "Oracle capture budget is invalid: \(error).",
-                    entity: oracleURL.path,
-                    suggestedActions: ["repair_capture_budget"]
+                    entity: oracleURL.path
                 )]
             )
         }
@@ -111,7 +110,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                 code: "pdk.oracle.decode-failed",
                 message: "Oracle expectation could not be decoded: \(error)",
                 entity: oracleURL.path,
-                suggestedActions: ["repair_oracle_expectation", "run_pdkkit_oracle_help"]
+                suggestedActions: ["repair_oracle_expectation"]
             ))
             return try makeResult(
                 request: request,
@@ -185,8 +184,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                         severity: .error,
                         code: "pdk.oracle.inspection-missing",
                         message: "Manifest-bound inspection did not return canonical standard-view facts.",
-                        entity: view.assetID,
-                        suggestedActions: ["repair_standard_view_artifact", "rerun_manifest_view_inspection"]
+                        entity: view.assetID
                     )
                     findings.append(missingInspection)
                     comparisons.append(PDKOracleViewComparison(
@@ -206,8 +204,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                     severity: .warning,
                     code: "pdk.oracle.view-execution-cancelled",
                     message: "Manifest-bound inspection was cancelled.",
-                    entity: view.assetID,
-                    suggestedActions: ["rerun_pdkkit_oracle"]
+                    entity: view.assetID
                 ))
                 return try makeResult(
                     request: request,
@@ -223,8 +220,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                     severity: .error,
                     code: "pdk.oracle.view-execution-failed",
                     message: "Manifest-bound inspection failed: \(error)",
-                    entity: view.assetID,
-                    suggestedActions: ["inspect_standard_view_artifact", "rerun_pdkkit_oracle"]
+                    entity: view.assetID
                 )
                 findings.append(executionFinding)
                 comparisons.append(PDKOracleViewComparison(
@@ -271,7 +267,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                 code: "pdk.oracle.process-id-mismatch",
                 message: "Oracle process ID does not match the PDK reference.",
                 entity: "processID",
-                suggestedActions: ["rebuild_oracle_expectation", "select_matching_pdk"]
+                suggestedActions: ["provide_oracle_expectation_for_pdk_reference"]
             ))
         }
         if expectation.version != request.pdk.version {
@@ -280,7 +276,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                 code: "pdk.oracle.version-mismatch",
                 message: "Oracle version does not match the PDK reference.",
                 entity: "version",
-                suggestedActions: ["rebuild_oracle_expectation", "select_matching_pdk"]
+                suggestedActions: ["provide_oracle_expectation_for_pdk_reference"]
             ))
         }
         if expectation.pdkDigest.lowercased() != request.pdk.digest.lowercased() {
@@ -289,7 +285,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
                 code: "pdk.oracle.pdk-digest-mismatch",
                 message: "Oracle expectation is bound to a different PDK manifest digest.",
                 entity: "pdkDigest",
-                suggestedActions: ["rebuild_oracle_expectation", "restore_matching_pdk_manifest"]
+                suggestedActions: ["provide_oracle_expectation_for_pdk_reference"]
             ))
         }
         if expectation.views.isEmpty {
@@ -370,8 +366,7 @@ public struct LocalPDKOracleComparator: PDKOracleComparing {
             severity: .blocker,
             code: "pdk.oracle.value-mismatch",
             message: "Oracle value mismatch for \(field): expected \(String(describing: expectedValue)), observed \(String(describing: observedValue)).",
-            entity: "\(expected.assetID).\(field)",
-            suggestedActions: ["inspect_standard_view_artifact", "repair_oracle_expectation"]
+            entity: "\(expected.assetID).\(field)"
         ))
     }
 

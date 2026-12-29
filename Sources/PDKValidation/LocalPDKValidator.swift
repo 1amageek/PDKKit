@@ -60,7 +60,7 @@ public struct LocalPDKValidator: PDKValidating {
                     code: "pdk.validation.manifest-path-invalid",
                     message: "PDK manifest reference could not be resolved: \(error.localizedDescription)",
                     entity: request.pdk.manifestLocator.path,
-                    suggestedActions: ["provide_project_root", "repair_manifest_reference"]
+                    suggestedActions: ["repair_manifest_reference"]
                 )
                 validationResult = result(status: .blocked, findings: [finding], request: request)
             }
@@ -124,7 +124,7 @@ public struct LocalPDKValidator: PDKValidating {
                 code: "pdk.validation.manifest-missing",
                 message: "PDK manifest does not exist at the referenced path.",
                 entity: manifestURL.path,
-                suggestedActions: ["restore_pdk_manifest", "update_manifest_reference"]
+                suggestedActions: ["restore_pdk_manifest"]
             )
             return result(status: .blocked, findings: [finding], request: request)
         }
@@ -163,7 +163,7 @@ public struct LocalPDKValidator: PDKValidating {
                 code: code,
                 message: "PDK manifest source admission failed: \(error).",
                 entity: manifestURL.path,
-                suggestedActions: ["restore_immutable_artifact", "check_capture_budget_and_access"]
+                suggestedActions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
             )
             return result(status: status, findings: [finding], request: request)
         } catch {
@@ -171,8 +171,7 @@ public struct LocalPDKValidator: PDKValidating {
                 severity: .blocker,
                 code: "pdk.validation.manifest-capture-failed",
                 message: "PDK manifest capture could not be configured: \(error).",
-                entity: manifestURL.path,
-                suggestedActions: ["check_capture_budget_and_access"]
+                entity: manifestURL.path
             )
             return result(status: .blocked, findings: [finding], request: request)
         }
@@ -186,7 +185,7 @@ public struct LocalPDKValidator: PDKValidating {
                 code: "pdk.validation.manifest-decode-failed",
                 message: "PDK manifest could not be decoded: \(error)",
                 entity: manifestURL.path,
-                suggestedActions: ["repair_manifest_json", "run_pdkkit_inspect"]
+                suggestedActions: ["repair_manifest_json"]
             )
             return result(status: .failed, findings: [finding], request: request)
         }
@@ -253,7 +252,7 @@ public struct LocalPDKValidator: PDKValidating {
                     code: required ? "pdk.validation.required-asset-unavailable" : "pdk.validation.optional-asset-unavailable",
                     message: "PDK asset could not be resolved: \(error)",
                     entity: asset.assetID,
-                    suggestedActions: ["restore_pdk_asset", "check_manifest_relative_path"]
+                    suggestedActions: (error as? PDKAssetResolutionError)?.inputCorrection.map { [$0] } ?? []
                 ))
             }
         }
@@ -295,8 +294,7 @@ public struct LocalPDKValidator: PDKValidating {
         let status: PDKExecutionStatus = findings.contains { $0.severity == .error } ? .failed : .cancelled
         return result(status: status, findings: findings + [PDKValidationFinding(
             severity: .warning, code: "pdk.validation.asset-resolution-cancelled",
-            message: "Asset resolution was cancelled; remaining validation was not executed.",
-            suggestedActions: ["rerun_pdk_validation"]
+            message: "Asset resolution was cancelled; remaining validation was not executed."
         )], resolvedAssets: resolvedAssets, request: request)
     }
 
@@ -324,7 +322,7 @@ public struct LocalPDKValidator: PDKValidating {
                     code: "pdk.validation.required-corner-missing",
                     message: "The PDK manifest does not declare a required production corner.",
                     entity: cornerID,
-                    suggestedActions: ["add_required_pdk_corner", "repair_production_profile"]
+                    suggestedActions: ["add_required_pdk_corner"]
                 ))
                 continue
             }
@@ -342,7 +340,7 @@ public struct LocalPDKValidator: PDKValidating {
                 code: "pdk.validation.asset-identity-missing",
                 message: "A production-required PDK asset must declare SHA-256 and byte count.",
                 entity: asset.assetID,
-                suggestedActions: ["record_asset_digest", "record_asset_byte_count"]
+                suggestedActions: ["declare_asset_digest_and_byte_count"]
             ))
             return
         }
@@ -433,8 +431,7 @@ public struct LocalPDKValidator: PDKValidating {
                     severity: .error,
                     code: "pdk.validation.standard-view-execution-failed",
                     message: "Manifest-bound standard-view validation failed: " + error.localizedDescription,
-                    entity: key,
-                    suggestedActions: ["inspect_standard_view_artifact", "rerun_pdk_validation"]
+                    entity: key
                 )
                 result.findings.append(finding)
                 result.standardViewResults.append(PDKStandardViewValidationResult(
@@ -536,8 +533,7 @@ public struct LocalPDKValidator: PDKValidating {
                     severity: .error,
                     code: "pdk.validation.rule-deck-execution-failed",
                     message: "Manifest-bound rule-deck inspection failed: " + error.localizedDescription,
-                    entity: asset.assetID,
-                    suggestedActions: ["inspect_rule_deck_artifact", "rerun_pdk_validation"]
+                    entity: asset.assetID
                 )
                 result.ruleDeckResults.append(PDKRuleDeckValidationResult(
                     assetID: asset.assetID,
@@ -570,7 +566,7 @@ public struct LocalPDKValidator: PDKValidating {
         PDKValidationFinding(
             severity: .blocker, code: "pdk.validation.source-artifact-mismatch",
             message: "The inspected source identity differs from the initially resolved asset.",
-            entity: assetID, suggestedActions: ["restore_immutable_artifact", "rerun_pdk_validation"]
+            entity: assetID
         )
     }
 
@@ -578,7 +574,7 @@ public struct LocalPDKValidator: PDKValidating {
         PDKValidationFinding(
             severity: .warning, code: "pdk.validation.inspection-cancelled",
             message: "Inspection was cancelled; remaining checks were not executed.",
-            entity: assetID, suggestedActions: ["rerun_pdk_validation"]
+            entity: assetID
         )
     }
 
@@ -610,7 +606,7 @@ public struct LocalPDKValidator: PDKValidating {
                 code: "pdk.validation.cross-view-semantics-unavailable",
                 message: "No cross-view mappings are available; file presence cannot prove semantic consistency.",
                 entity: "crossViewMappings",
-                suggestedActions: ["declare_cross_view_mappings", "retain_reference_correlation"]
+                suggestedActions: ["declare_cross_view_mappings"]
             ))
             return
         }
@@ -716,7 +712,7 @@ public struct LocalPDKValidator: PDKValidating {
                     code: "pdk.validation.input-path-invalid",
                     message: "Declared input artifact path could not be resolved: \(error.localizedDescription)",
                     entity: input.path,
-                    suggestedActions: ["provide_project_root", "repair_input_reference"]
+                    suggestedActions: ["repair_input_reference"]
                 ))
                 continue
             }
@@ -749,7 +745,7 @@ public struct LocalPDKValidator: PDKValidating {
                             code: "pdk.validation.input-byte-count-mismatch",
                             message: "Declared input byte count does not match the file.",
                             entity: input.path,
-                            suggestedActions: ["rebuild_input_reference"]
+                            suggestedActions: ["supply_input_matching_declared_byte_count"]
                         ))
                     case .digestMismatch:
                         findings.append(PDKValidationFinding(
@@ -757,7 +753,7 @@ public struct LocalPDKValidator: PDKValidating {
                             code: "pdk.validation.input-digest-mismatch",
                             message: "Declared input digest does not match the file bytes.",
                             entity: input.path,
-                            suggestedActions: ["rebuild_input_reference", "check_immutable_artifact"]
+                            suggestedActions: ["supply_input_matching_declared_digest"]
                         ))
                     case .notRegularFile, .unreadableFile, .invalidLocation, .unsupportedDigestAlgorithm:
                         findings.append(PDKValidationFinding(
@@ -765,7 +761,7 @@ public struct LocalPDKValidator: PDKValidating {
                             code: "pdk.validation.input-hash-failed",
                             message: "Input artifact integrity could not be verified: \(issue.code.rawValue).",
                             entity: input.path,
-                            suggestedActions: ["check_file_permissions"]
+                            suggestedActions: issue.code == .unsupportedDigestAlgorithm ? [] : ["provide_readable_input_artifact"]
                         ))
                     }
                 }
@@ -775,7 +771,7 @@ public struct LocalPDKValidator: PDKValidating {
                     code: "pdk.validation.input-hash-failed",
                     message: "Input artifact could not be represented at the Foundation boundary: \(error.localizedDescription)",
                     entity: input.path,
-                    suggestedActions: ["check_file_permissions", "rebuild_input_reference"]
+                    suggestedActions: ["provide_readable_input_artifact"]
                 ))
             }
         }

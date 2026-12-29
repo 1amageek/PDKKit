@@ -49,7 +49,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 code: "pdk.standard-view.manifest-path-invalid",
                 message: "PDK manifest reference could not be resolved: \(error.localizedDescription)",
                 entity: request.pdk.manifestLocator.path,
-                suggestedActions: ["provide_project_root", "repair_manifest_reference"]
+                suggestedActions: ["repair_manifest_reference"]
             )
             return try makeResult(
                 request: request,
@@ -96,7 +96,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                     code: code,
                     message: "PDK manifest capture failed: \(error).",
                     entity: manifestURL.path,
-                    suggestedActions: ["restore_immutable_artifact", "inspect_capture_failure"]
+                    suggestedActions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
                 )]
             )
         } catch let error as PDKManifestError {
@@ -105,7 +105,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 code: "pdk.standard-view.manifest-decode-failed",
                 message: "PDK manifest could not be decoded: \(error)",
                 entity: manifestURL.path,
-                suggestedActions: ["repair_pdk_manifest", "run_pdkkit_inspect"]
+                suggestedActions: ["repair_pdk_manifest"]
             )
             return try makeResult(
                 request: request,
@@ -118,8 +118,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.manifest-unreadable",
                 message: "PDK manifest could not be read or hashed: \(error.localizedDescription)",
-                entity: manifestURL.path,
-                suggestedActions: ["restore_pdk_manifest", "check_file_permissions"]
+                entity: manifestURL.path
             )
             return try makeResult(
                 request: request,
@@ -135,7 +134,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 code: "pdk.standard-view.asset-missing",
                 message: "The requested standard-view asset is not declared by the PDK manifest.",
                 entity: request.assetID,
-                suggestedActions: ["add_pdk_asset", "repair_pdk_manifest"]
+                suggestedActions: ["correct_requested_asset_id"]
             )
             return try makeResult(
                 request: request,
@@ -150,7 +149,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 code: "pdk.standard-view.manifest-format-mismatch",
                 message: "The manifest asset format does not match the requested standard-view parser.",
                 entity: request.assetID,
-                suggestedActions: ["repair_pdk_manifest", "select_matching_view_parser"]
+                suggestedActions: ["correct_requested_view_format"]
             )
             return try makeResult(
                 request: request,
@@ -169,7 +168,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                 code: "pdk.standard-view.asset-unavailable",
                 message: "The standard-view asset could not be resolved: \(error)",
                 entity: request.assetID,
-                suggestedActions: ["restore_pdk_asset", "check_manifest_relative_path"]
+                suggestedActions: (error as? PDKAssetResolutionError)?.inputCorrection.map { [$0] } ?? []
             )
             return try makeResult(
                 request: request,
@@ -184,7 +183,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
             identityFindings.append(PDKValidationFinding(
                 severity: .blocker, code: "pdk.standard-view.source-artifact-mismatch",
                 message: "The resolved asset differs from the upstream expected source identity.",
-                entity: request.assetID, suggestedActions: ["restore_immutable_artifact", "rerun_manifest_view_inspection"]
+                entity: request.assetID, suggestedActions: ["supply_artifact_matching_expected_identity"]
             ))
         }
         if !identityFindings.isEmpty {
@@ -240,8 +239,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
             return try makeResult(request: request, startedAt: startedAt, status: .cancelled,
                 findings: [PDKValidationFinding(
                     severity: .warning, code: "pdk.standard-view.inspection-cancelled",
-                    message: "The standard-view inspector was cancelled.", entity: request.assetID,
-                    suggestedActions: ["rerun_manifest_view_inspection"]
+                    message: "The standard-view inspector was cancelled.", entity: request.assetID
                 )])
         }
         var findings = inspectionResult.payload.findings
@@ -252,8 +250,7 @@ public struct LocalPDKManifestViewInspector: PDKManifestViewInspecting {
                     severity: .blocker,
                     code: "pdk.standard-view.source-artifact-mismatch",
                     message: "The inspected source identity differs from the manifest-resolved asset identity.",
-                    entity: request.assetID,
-                    suggestedActions: ["restore_immutable_artifact", "rerun_manifest_view_inspection"]
+                    entity: request.assetID
                 ))
                 return try makeResult(
                     request: request,

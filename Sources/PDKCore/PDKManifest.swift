@@ -125,7 +125,7 @@ public struct PDKManifest: Sendable, Hashable, Codable {
             capabilities: capabilities,
             limitations: [
                 "Capability availability is not foundry qualification.",
-                "Oracle correlation and process-scoped qualification evidence must be attached by ToolQualification."
+                "This report contains no oracle correlation or process-scoped qualification evidence."
             ]
         )
     }

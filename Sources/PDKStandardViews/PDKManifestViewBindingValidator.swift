@@ -19,7 +19,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 code: "pdk.standard-view.cross-view-mapping-missing",
                 message: "No manifest cross-view mapping exists for the inspected asset and format.",
                 entity: assetID,
-                suggestedActions: ["add_cross_view_mapping", "repair_pdk_manifest"]
+                suggestedActions: ["declare_cross_view_mappings"]
             )
             return PDKStandardViewBindingReport(
                 isValid: false,
@@ -45,7 +45,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 code: "pdk.standard-view.mapping-layer-definition-missing",
                 message: "Cross-view mapping references unknown manifest layers: \(missingLayerDefinitions.joined(separator: ", ")).",
                 entity: mapping.mappingID,
-                suggestedActions: ["repair_cross_view_mapping", "repair_pdk_manifest"]
+                suggestedActions: ["repair_cross_view_mapping"]
             ))
         }
 
@@ -76,8 +76,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 severity: .blocker,
                 code: "pdk.standard-view.layer-binding-missing",
                 message: "Manifest layer names are absent from the parsed view: \(missingLayerNames.joined(separator: ", ")).",
-                entity: mapping.mappingID,
-                suggestedActions: ["repair_standard_view_layers", "repair_cross_view_mapping"]
+                entity: mapping.mappingID
             ))
         }
         if !missingPhysicalLayerNumbers.isEmpty {
@@ -85,8 +84,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 severity: .blocker,
                 code: "pdk.standard-view.physical-layer-binding-missing",
                 message: "Manifest physical layer numbers are absent from the parsed view: \(missingPhysicalLayerNumbers.map(String.init).joined(separator: ", ")).",
-                entity: mapping.mappingID,
-                suggestedActions: ["repair_layer_map", "repair_standard_view_layers"]
+                entity: mapping.mappingID
             ))
         }
 
@@ -102,7 +100,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 code: "pdk.standard-view.mapping-device-definition-missing",
                 message: "Cross-view mapping references unknown manifest devices: \(missingDeviceDefinitions.joined(separator: ", ")).",
                 entity: mapping.mappingID,
-                suggestedActions: ["repair_cross_view_mapping", "repair_pdk_manifest"]
+                suggestedActions: ["repair_cross_view_mapping"]
             ))
         }
         let expectedCellNames = expectedDevices.map(\.deviceID)
@@ -120,8 +118,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 severity: .blocker,
                 code: "pdk.standard-view.cell-binding-missing",
                 message: "Manifest device names are absent from the parsed view: \(missingCellNames.joined(separator: ", ")).",
-                entity: mapping.mappingID,
-                suggestedActions: ["repair_standard_view_cells", "repair_cross_view_mapping"]
+                entity: mapping.mappingID
             ))
         }
 
@@ -137,7 +134,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 code: "pdk.standard-view.mapping-corner-definition-missing",
                 message: "Cross-view mapping references unknown manifest corners: \(missingCornerDefinitions.joined(separator: ", ")).",
                 entity: mapping.mappingID,
-                suggestedActions: ["repair_cross_view_mapping", "repair_pdk_manifest"]
+                suggestedActions: ["repair_cross_view_mapping"]
             ))
         }
         let expectedCornerNames = expectedCorners.map(\.cornerID)
@@ -159,8 +156,7 @@ public struct PDKManifestViewBindingValidator: Sendable {
                 severity: .blocker,
                 code: "pdk.standard-view.corner-binding-missing",
                 message: "Manifest corner names are absent from the parsed view: \(missingCornerNames.joined(separator: ", ")).",
-                entity: mapping.mappingID,
-                suggestedActions: ["repair_standard_view_corners", "repair_cross_view_mapping"]
+                entity: mapping.mappingID
             ))
         }
 

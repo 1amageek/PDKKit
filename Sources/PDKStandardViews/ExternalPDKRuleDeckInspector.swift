@@ -46,8 +46,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 request: request, startedAt: startedAt, status: .cancelled,
                 finding: finding(
                     code: "pdk.external.rule-deck-provider-cancelled",
-                    message: "The external inspection provider was cancelled.", severity: .warning,
-                    actions: ["rerun_external_inspection"]
+                    message: "The external inspection provider was cancelled.", severity: .warning
                 )
             )
         } catch {
@@ -58,8 +57,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 finding: finding(
                     code: "pdk.external.rule-deck-provider-failed",
                     message: "External rule-deck provider failed: " + error.localizedDescription,
-                    severity: .error,
-                    actions: ["inspect_external_tool_log", "rerun_external_rule_deck"]
+                    severity: .error
                 )
             )
         }
@@ -83,7 +81,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.external.rule-deck-capture-failed",
                     message: "PDK manifest capture failed: \(error).",
                     severity: .blocker,
-                    actions: ["restore_immutable_artifact", "inspect_capture_failure"]
+                    actions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
                 )
             )
         } catch let error as PDKExternalInspectionError {
@@ -99,8 +97,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 finding: finding(
                     code: "pdk.external.rule-deck-contract-mismatch",
                     message: error.localizedDescription,
-                    severity: status == .blocked ? .blocker : .error,
-                    actions: ["repair_external_result", "rerun_external_rule_deck"]
+                    severity: status == .blocked ? .blocker : .error
                 )
             )
         } catch {
@@ -115,8 +112,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 finding: finding(
                     code: "pdk.external.rule-deck-result-invalid",
                     message: "External rule-deck result could not be validated: " + error.localizedDescription,
-                    severity: .error,
-                    actions: ["repair_external_result", "rerun_external_rule_deck"]
+                    severity: .error
                 )
             )
         }
@@ -267,7 +263,7 @@ public struct ExternalPDKRuleDeckInspector: PDKRuleDeckInspecting {
         code: String,
         message: String,
         severity: PDKFindingSeverity,
-        actions: [String]
+        actions: [String] = []
     ) -> PDKValidationFinding {
         PDKValidationFinding(
             severity: severity,

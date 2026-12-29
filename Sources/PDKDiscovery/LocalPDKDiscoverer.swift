@@ -46,7 +46,7 @@ public struct LocalPDKDiscoverer: PDKDiscovering {
                     code: "pdk.discovery.invalid-manifest",
                     message: "Candidate manifest could not be decoded: \(error)",
                     entity: url.path,
-                    suggestedActions: ["inspect_manifest_json", "run_pdkkit_inspect"]
+                    suggestedActions: (error as? PDKManifestLoadingError)?.inputCorrection.map { [$0] } ?? []
                 ))
             }
         }
@@ -83,8 +83,7 @@ public struct LocalPDKDiscoverer: PDKDiscovering {
                 message: request.requiredProcessID == nil
                     ? "No readable PDK manifest was found in the search roots."
                     : "No readable PDK manifest matched the required process ID.",
-                entity: request.requiredProcessID,
-                suggestedActions: ["check_search_root", "inspect_manifest_json"]
+                entity: request.requiredProcessID
             ))
             status = .blocked
         } else {
@@ -128,7 +127,7 @@ public struct LocalPDKDiscoverer: PDKDiscovering {
                     code: "pdk.discovery.search-root-missing",
                     message: "Search root does not exist.",
                     entity: rootPath,
-                    suggestedActions: ["create_or_correct_search_root"]
+                    suggestedActions: ["correct_search_root"]
                 ))
                 continue
             }
@@ -148,7 +147,7 @@ public struct LocalPDKDiscoverer: PDKDiscovering {
                     code: "pdk.discovery.search-root-unreadable",
                     message: "Search root could not be enumerated.",
                     entity: rootPath,
-                    suggestedActions: ["check_directory_permissions"]
+                    suggestedActions: ["provide_readable_search_root"]
                 ))
                 continue
             }
@@ -163,7 +162,7 @@ public struct LocalPDKDiscoverer: PDKDiscovering {
                         code: "pdk.discovery.entry-unreadable",
                         message: "Manifest candidate metadata could not be read: \(error.localizedDescription)",
                         entity: url.path,
-                        suggestedActions: ["check_directory_permissions"]
+                        suggestedActions: ["provide_readable_manifest"]
                     ))
                     continue
                 }

@@ -32,8 +32,7 @@ public struct ExternalPDKStandardViewInspector: PDKStandardViewInspecting {
                 request: request, startedAt: startedAt, status: .cancelled,
                 finding: finding(
                     code: "pdk.external.standard-view-provider-cancelled",
-                    message: "The external inspection provider was cancelled.", severity: .warning,
-                    actions: ["rerun_external_inspection"]
+                    message: "The external inspection provider was cancelled.", severity: .warning
                 )
             )
         } catch {
@@ -44,8 +43,7 @@ public struct ExternalPDKStandardViewInspector: PDKStandardViewInspecting {
                 finding: finding(
                     code: "pdk.external.standard-view-provider-failed",
                     message: "External standard-view provider failed: " + error.localizedDescription,
-                    severity: .error,
-                    actions: ["inspect_external_tool_log", "rerun_external_standard_view"]
+                    severity: .error
                 )
             )
         }
@@ -72,8 +70,7 @@ public struct ExternalPDKStandardViewInspector: PDKStandardViewInspecting {
                 finding: finding(
                     code: "pdk.external.standard-view-contract-mismatch",
                     message: error.localizedDescription,
-                    severity: status == .blocked ? .blocker : .error,
-                    actions: ["repair_external_result", "rerun_external_standard_view"]
+                    severity: status == .blocked ? .blocker : .error
                 )
             )
         } catch {
@@ -88,8 +85,7 @@ public struct ExternalPDKStandardViewInspector: PDKStandardViewInspecting {
                 finding: finding(
                     code: "pdk.external.standard-view-result-invalid",
                     message: "External standard-view result could not be validated: " + error.localizedDescription,
-                    severity: .error,
-                    actions: ["repair_external_result", "rerun_external_standard_view"]
+                    severity: .error
                 )
             )
         }
@@ -188,15 +184,13 @@ public struct ExternalPDKStandardViewInspector: PDKStandardViewInspecting {
     private func finding(
         code: String,
         message: String,
-        severity: PDKFindingSeverity,
-        actions: [String]
+        severity: PDKFindingSeverity
     ) -> PDKValidationFinding {
         PDKValidationFinding(
             severity: severity,
             code: code,
             message: message,
-            entity: "external-standard-view",
-            suggestedActions: actions
+            entity: "external-standard-view"
         )
     }
 

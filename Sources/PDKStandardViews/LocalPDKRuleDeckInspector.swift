@@ -49,7 +49,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.rule-deck.manifest-path-invalid",
                     message: "PDK manifest reference could not be resolved: " + error.localizedDescription,
                     entity: request.pdk.manifestLocator.path,
-                    actions: ["provide_project_root", "repair_manifest_reference"]
+                    actions: ["repair_manifest_reference"]
                 )]
             )
         }
@@ -77,7 +77,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                         ? "pdk.rule-deck.manifest-integrity-failed" : "pdk.rule-deck.manifest-capture-failed",
                     message: "PDK manifest capture failed: \(error).",
                     entity: manifestURL.path,
-                    actions: ["restore_immutable_artifact", "inspect_capture_failure"]
+                    actions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
                 )]
             )
         } catch let error as PDKManifestError {
@@ -90,7 +90,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.rule-deck.manifest-decode-failed",
                     message: "PDK manifest could not be decoded: " + String(describing: error),
                     entity: manifestURL.path,
-                    actions: ["repair_pdk_manifest", "run_pdkkit_inspect"]
+                    actions: ["repair_pdk_manifest"]
                 )]
             )
         } catch {
@@ -102,8 +102,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     severity: .blocker,
                     code: "pdk.rule-deck.manifest-unreadable",
                     message: "PDK manifest could not be read or hashed: " + error.localizedDescription,
-                    entity: manifestURL.path,
-                    actions: ["restore_pdk_manifest", "check_file_permissions"]
+                    entity: manifestURL.path
                 )]
             )
         }
@@ -118,7 +117,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.rule-deck.asset-missing",
                     message: "The requested rule-deck asset is not declared by the PDK manifest.",
                     entity: request.assetID,
-                    actions: ["add_rule_deck_asset", "repair_pdk_manifest"]
+                    actions: ["correct_requested_asset_id"]
                 )]
             )
         }
@@ -132,7 +131,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.rule-deck.asset-role-mismatch",
                     message: "The requested asset is not declared with the ruleDeck role.",
                     entity: request.assetID,
-                    actions: ["repair_pdk_manifest", "select_rule_deck_asset"]
+                    actions: ["select_rule_deck_asset"]
                 )]
             )
         }
@@ -149,7 +148,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.validation.rule-deck-mapping-missing",
                     message: "The declared rule-deck asset has no rule-deck layer mapping.",
                     entity: request.assetID,
-                    actions: ["add_rule_deck_mapping", "declare_rule_deck_layers"]
+                    actions: ["declare_rule_deck_mapping"]
                 )]
             )
         }
@@ -168,7 +167,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.validation.rule-deck-asset-unavailable",
                     message: "The rule-deck asset could not be resolved: " + String(describing: error),
                     entity: request.assetID,
-                    actions: ["restore_pdk_asset", "check_manifest_relative_path"]
+                    actions: (error as? PDKAssetResolutionError)?.inputCorrection.map { [$0] } ?? []
                 )]
             )
         }
@@ -182,7 +181,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
             identityFindings.append(finding(
                 severity: .blocker, code: "pdk.validation.rule-deck-source-artifact-mismatch",
                 message: "The resolved rule deck differs from the upstream expected source identity.",
-                entity: request.assetID, actions: ["restore_immutable_artifact", "rerun_pdk_validation"]
+                entity: request.assetID, actions: ["supply_artifact_matching_expected_identity"]
             ))
         }
         if !identityFindings.isEmpty {
@@ -222,7 +221,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: code,
                     message: "The rule-deck source could not be captured: \(error).",
                     entity: request.assetID,
-                    actions: ["restore_immutable_artifact", "inspect_capture_failure"]
+                    actions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
                 )]
             )
         } catch {
@@ -236,8 +235,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     severity: .blocker,
                     code: "pdk.validation.rule-deck-capture-failed",
                     message: "The rule-deck capture budget is invalid: \(error).",
-                    entity: request.assetID,
-                    actions: ["repair_capture_budget"]
+                    entity: request.assetID
                 )]
             )
         }
@@ -254,7 +252,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                     code: "pdk.validation.rule-deck-invalid-encoding",
                     message: "The rule-deck asset is not valid UTF-8 text.",
                     entity: request.assetID,
-                    actions: ["repair_rule_deck_encoding", "use_utf8_rule_deck"]
+                    actions: ["provide_utf8_rule_deck"]
                 )]
             )
         }
@@ -272,7 +270,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 code: "pdk.validation.rule-deck-mapping-layer-missing",
                 message: "Rule-deck mapping references unknown layer IDs: " + unknownLayerIDs.joined(separator: ", "),
                 entity: request.assetID,
-                actions: ["repair_rule_deck_mapping", "declare_manifest_layers"]
+                actions: ["repair_rule_deck_mapping"]
             ))
         }
 
@@ -284,7 +282,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 code: "pdk.validation.rule-deck-comment-unclosed",
                 message: "Rule-deck text contains an unterminated block comment.",
                 entity: request.assetID,
-                actions: ["repair_rule_deck_comments", "restore_rule_deck"]
+                actions: ["repair_rule_deck_comments"]
             ))
         }
         if request.requireNonEmpty && statements.isEmpty {
@@ -293,7 +291,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 code: "pdk.validation.rule-deck-empty",
                 message: "Rule-deck asset contains no executable text statements.",
                 entity: request.assetID,
-                actions: ["restore_rule_deck", "populate_rule_deck_statements"]
+                actions: ["provide_rule_deck_statements"]
             ))
         }
 
@@ -307,8 +305,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
                 severity: .blocker,
                 code: "pdk.validation.rule-deck-layer-missing",
                 message: "Rule-deck text does not identify mapped layers: " + missingLayerIDs.joined(separator: ", "),
-                entity: request.assetID,
-                actions: ["declare_rule_deck_layers", "repair_rule_deck_mapping"]
+                entity: request.assetID
             ))
         }
 
@@ -420,7 +417,7 @@ public struct LocalPDKRuleDeckInspector: PDKRuleDeckInspecting {
         code: String,
         message: String,
         entity: String,
-        actions: [String]
+        actions: [String] = []
     ) -> PDKValidationFinding {
         PDKValidationFinding(
             severity: severity,

@@ -74,7 +74,7 @@ public struct LocalPDKCorpusValidator: PDKCorpusValidating {
                 code: "pdk.corpus.suite-decode-failed",
                 message: "PDK corpus suite could not be decoded: \(error)",
                 entity: suiteURL.path,
-                suggestedActions: ["repair_pdk_corpus_suite", "run_pdkkit_corpus_help"]
+                suggestedActions: ["repair_pdk_corpus_suite"]
             )
             return try makeResult(
                 request: request,
@@ -135,8 +135,7 @@ public struct LocalPDKCorpusValidator: PDKCorpusValidating {
                     severity: .error,
                     code: "pdk.corpus.case-mismatch",
                     message: "Corpus case did not produce its expected outcome or findings.",
-                    entity: result.caseID,
-                    suggestedActions: ["inspect_pdk_corpus_case", "update_validator_or_fixture"]
+                    entity: result.caseID
                 ))
             }
         }

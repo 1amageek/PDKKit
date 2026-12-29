@@ -30,7 +30,8 @@ Provide one immutable, process-scoped source of truth for every design and signo
   artifact intent and verified identity.
 - Domain execution protocols refine `CircuiteFoundation.Engine` directly, and
   results expose artifact, diagnostic and evidence capabilities directly.
-- Diagnostics contain a stable code, severity, affected entity and suggested actions.
+- Diagnostics contain a stable code, severity and affected entity. A suggested action
+  only corrects input that violates its contract; see [SPEC.md](SPEC.md).
 - Unsupported semantics and missing prerequisites produce blocked results.
 - Native and external-tool backends conform to identical request and payload schemas.
 - Execution capability, corpus validation, oracle correlation, process qualification and release approval remain distinct.

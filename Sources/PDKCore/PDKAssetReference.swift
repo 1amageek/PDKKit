@@ -55,14 +55,14 @@ public struct PDKAssetReference: Sendable, Hashable, Codable {
             findings.append(PDKValidationFinding(
                 severity: .blocker, code: "pdk.validation.asset-digest-mismatch",
                 message: "Asset digest does not match the manifest declaration.",
-                entity: assetID, suggestedActions: ["refresh_asset_digest", "restore_immutable_artifact"]
+                entity: assetID, suggestedActions: ["supply_asset_matching_declared_digest"]
             ))
         }
         if let byteCount, byteCount < 0 || UInt64(byteCount) != reference.byteCount {
             findings.append(PDKValidationFinding(
                 severity: .blocker, code: "pdk.validation.asset-size-mismatch",
                 message: "Asset byte count does not match the manifest declaration.",
-                entity: assetID, suggestedActions: ["refresh_asset_metadata", "restore_immutable_artifact"]
+                entity: assetID, suggestedActions: ["supply_asset_matching_declared_byte_count"]
             ))
         }
         return findings

@@ -61,7 +61,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: "pdk.standard-view.format-mismatch",
                 message: "The input artifact format does not match the requested standard-view parser.",
                 entity: request.assetID,
-                suggestedActions: ["correct_standard_view_format", "rebuild_input_reference"]
+                suggestedActions: ["correct_standard_view_format"]
             )
             return try makeResult(
                 request: request,
@@ -83,7 +83,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: "pdk.standard-view.input-path-invalid",
                 message: "The standard-view artifact path could not be resolved: \(error.localizedDescription)",
                 entity: input.path,
-                suggestedActions: ["provide_project_root", "repair_standard_view_reference"]
+                suggestedActions: ["repair_standard_view_reference"]
             )
             return try makeResult(
                 request: request,
@@ -115,7 +115,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: "pdk.standard-view.integrity-failed",
                 message: error.localizedDescription,
                 entity: input.path,
-                suggestedActions: ["rebuild_input_reference", "check_file_permissions"]
+                suggestedActions: ["repair_standard_view_reference"]
             )
             return try makeResult(
                 request: request,
@@ -129,7 +129,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: "pdk.standard-view.integrity-failed",
                 message: "The standard-view artifact could not be represented or verified: \(error.localizedDescription)",
                 entity: input.path,
-                suggestedActions: ["rebuild_input_reference", "check_file_permissions"]
+                suggestedActions: ["provide_readable_standard_view_artifact"]
             )
             return try makeResult(
                 request: request,
@@ -173,7 +173,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: code,
                 message: "Standard-view source admission failed: \(error).",
                 entity: input.path,
-                suggestedActions: ["restore_immutable_artifact", "check_capture_budget_and_access"]
+                suggestedActions: error.inputCorrection(budget: captureBudget).map { [$0] } ?? []
             )
             return try makeResult(request: request, startedAt: startedAt, status: status,
                                   findings: [finding], artifacts: [sourceArtifact])
@@ -182,8 +182,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.capture-failed",
                 message: "Standard-view capture could not be configured: \(error).",
-                entity: input.path,
-                suggestedActions: ["check_capture_budget_and_access"]
+                entity: input.path
             )
             return try makeResult(request: request, startedAt: startedAt, status: .blocked,
                                   findings: [finding], artifacts: [sourceArtifact])
@@ -208,7 +207,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
             let finding = PDKValidationFinding(
                 severity: .blocker, code: "pdk.standard-view.spice-dependency-unsupported",
                 message: "SPICE directive \(directive) at line \(line) cannot be admitted by structural inspection.",
-                entity: request.assetID, suggestedActions: ["use_grammar_owned_profile_admission"]
+                entity: request.assetID
             )
             return try makeResult(request: request, startedAt: startedAt, status: .blocked,
                                   findings: [finding], artifacts: [sourceArtifact])
@@ -217,8 +216,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.via-master-unbound",
                 message: error.localizedDescription,
-                entity: request.assetID,
-                suggestedActions: ["resolve_via_master_physical_geometry"]
+                entity: request.assetID
             )
             return try makeResult(request: request, startedAt: startedAt, status: .blocked,
                                   findings: [finding], artifacts: [sourceArtifact])
@@ -228,7 +226,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 code: "pdk.standard-view.parse-failed",
                 message: "The standard-view parser rejected the artifact: \(error)",
                 entity: input.path,
-                suggestedActions: ["repair_standard_view_artifact", "run_format_specific_parser"]
+                suggestedActions: ["repair_standard_view_artifact"]
             )
             findings.append(finding)
             return try makeResult(
@@ -1125,8 +1123,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                     severity: .blocker,
                     code: "pdk.standard-view.semantic-content-missing",
                     message: "The parsed standard-view artifact contains no usable semantic records.",
-                    entity: request.assetID,
-                    suggestedActions: ["restore_standard_view_artifact", "check_cross_view_mapping"]
+                    entity: request.assetID
                 ))
             }
         }
@@ -1137,8 +1134,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.layer-binding-missing",
                 message: "Expected standard-view layer names are absent: \(missingLayerNames.joined(separator: ", ")).",
-                entity: request.assetID,
-                suggestedActions: ["repair_cross_view_mapping", "inspect_standard_view_layers"]
+                entity: request.assetID
             ))
         }
         let missingPhysicalLayers = request.expectedPhysicalLayerNumbers.filter {
@@ -1149,8 +1145,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.physical-layer-binding-missing",
                 message: "Expected physical layer numbers are absent: \(missingPhysicalLayers.map(String.init).joined(separator: ", ")).",
-                entity: request.assetID,
-                suggestedActions: ["repair_layer_map", "inspect_mask_layers"]
+                entity: request.assetID
             ))
         }
         let observedCellNames = request.format == .spice
@@ -1162,8 +1157,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                 severity: .blocker,
                 code: "pdk.standard-view.cell-binding-missing",
                 message: "Expected standard-view cell names are absent: \(missingCellNames.joined(separator: ", ")).",
-                entity: request.assetID,
-                suggestedActions: ["repair_cross_view_mapping", "inspect_standard_view_cells"]
+                entity: request.assetID
             ))
         }
 
@@ -1175,8 +1169,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                         severity: .blocker,
                         code: "pdk.standard-view.spice-parameter-unsupported",
                         message: "SPICE model parameter \(parameter.name) is not a supported numeric value: \(parameter.rawValue).",
-                        entity: "\(model.name).\(parameter.name)",
-                        suggestedActions: ["resolve_spice_parameter_expression", "use_a_supported_model_view"]
+                        entity: "\(model.name).\(parameter.name)"
                     ))
                 }
             }
@@ -1186,7 +1179,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                     code: "pdk.standard-view.spice-end-missing",
                     message: "SPICE input does not contain a terminating .end statement.",
                     entity: request.assetID,
-                    suggestedActions: ["repair_spice_artifact", "complete_spice_deck"]
+                    suggestedActions: ["add_spice_end_statement"]
                 ))
             }
         case .liberty:
@@ -1195,8 +1188,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                     severity: .blocker,
                     code: "pdk.standard-view.liberty-timing-table-missing",
                     message: "Liberty timing arcs are present without any supported timing table values.",
-                    entity: request.assetID,
-                    suggestedActions: ["add_liberty_timing_tables", "use_a_supported_liberty_view"]
+                    entity: request.assetID
                 ))
             }
             if !inspection.libertyTimingTables.isEmpty && inspection.unitDeclarations["time_unit"] == nil {
@@ -1205,7 +1197,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                     code: "pdk.standard-view.liberty-time-unit-missing",
                     message: "Liberty timing tables are present without a declared time_unit.",
                     entity: request.assetID,
-                    suggestedActions: ["declare_liberty_time_unit", "repair_liberty_library_header"]
+                    suggestedActions: ["declare_liberty_time_unit"]
                 ))
             }
             for table in inspection.libertyTimingTables {
@@ -1215,7 +1207,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                         code: "pdk.standard-view.liberty-table-value-unsupported",
                         message: "Liberty timing table \(table.kind) contains a non-numeric or missing index/value token.",
                         entity: "\(table.cellName).\(table.pinName).\(table.kind)",
-                        suggestedActions: ["repair_liberty_numeric_table", "use_a_supported_liberty_view"]
+                        suggestedActions: ["repair_liberty_numeric_table"]
                     ))
                 } else if !table.hasConsistentDimensions {
                     findings.append(PDKValidationFinding(
@@ -1223,7 +1215,7 @@ public struct LocalPDKStandardViewInspector: PDKStandardViewInspecting {
                         code: "pdk.standard-view.liberty-table-dimension-mismatch",
                         message: "Liberty timing table \(table.kind) value count does not match its index dimensions.",
                         entity: "\(table.cellName).\(table.pinName).\(table.kind)",
-                        suggestedActions: ["repair_liberty_table_dimensions", "inspect_liberty_indices"]
+                        suggestedActions: ["repair_liberty_table_dimensions"]
                     ))
                 }
             }
